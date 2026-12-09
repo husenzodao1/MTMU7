@@ -7,7 +7,7 @@ export type IconName =
   | "announcements" | "events" | "documents" | "messages" | "notifications" | "admin" | "contacts"
   | "students" | "staff" | "guardians" | "users" | "approvals" | "invitations" | "years" | "classes" | "subjects"
   | "gradebook" | "timetable" | "media" | "website" | "broadcasts" | "moderation" | "school" | "roles" | "modules"
-  | "platform" | "reports" | "analytics" | "audit" | "settings" | "status" | "search" | "support" | "archive";
+  | "platform" | "reports" | "analytics" | "audit" | "settings" | "status" | "search" | "support" | "archive" | "profile";
 
 export interface NavItem {
   key: string;
@@ -15,6 +15,8 @@ export interface NavItem {
   icon: IconName;
   /** i18n key */
   labelKey: string;
+  /** A shorter name for the bottom bar, where five share a phone's width. */
+  barLabelKey?: string;
 }
 
 export interface NavGroup {

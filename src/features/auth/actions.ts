@@ -110,10 +110,8 @@ export async function signInAction(_state: FormState, formData: FormData): Promi
     await supabase.auth.signOut({ scope: "local" });
     return done(failure("errors.account_inactive", undefined, kept));
   }
-  // The school wrote the address down; the person still has to show they can
-  // read it before the portal opens.
-  if (access && !access.emailVerified) return startConfirmation(supabase, email, input.data.next);
-
+  // An address the school wrote down and nobody has proved yet does not keep
+  // the portal shut: the dashboard asks for the code, once, without blocking.
   await markWelcome();
   // Replacing the sign-in page: the back button does not lead back to it.
   redirect(postSignInPath(input.data.next), RedirectType.replace);
@@ -133,6 +131,13 @@ async function addressAwaitingConfirmation(): Promise<string | null> {
   const access = await getAccess();
   if (access && !access.emailVerified) return access.email;
   return readConfirmEmail();
+}
+
+/** From the dashboard's reminder: a code to the address on file, then the screen to type it on. */
+export async function beginEmailConfirmationAction(): Promise<void> {
+  const email = await addressAwaitingConfirmation();
+  if (!email) redirect("/dashboard");
+  await startConfirmation(await createClient(), email, "/dashboard");
 }
 
 export async function sendConfirmationCodeAction(): Promise<FormState> {

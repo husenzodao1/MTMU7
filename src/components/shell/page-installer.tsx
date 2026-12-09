@@ -23,9 +23,9 @@ interface Progress {
 }
 
 /**
- * Every page this person can open, installed on the phone right after they
- * sign in — "Насби саҳифаҳо", with the count going up — so that from then on
- * no page waits for the network: the service worker keeps each one with its
+ * The pages this person opens most, installed in the phone app right after
+ * they sign in, quietly and behind the screen (the browser keeps nothing
+ * ahead), so that from then on those pages do not wait for the network: the service worker keeps each one with its
  * scripts and styles (public/sw.js, keep-pages), and the app's memory holds
  * them ready for a tap (warm-pages.ts).
  *
@@ -76,6 +76,9 @@ export function PageInstaller({ userId }: { userId: string }) {
   );
 
   useEffect(() => {
+    // Only the phone app keeps pages on the device; a browser asks for each
+    // page as it is opened, as any website does.
+    if (!document.documentElement.hasAttribute("data-app")) return;
     const record = readInstalled();
     let timer = 0;
     let stopped = false;
@@ -85,8 +88,8 @@ export function PageInstaller({ userId }: { userId: string }) {
         timer = window.setTimeout(begin, 400);
         return;
       }
-      if (navigator.onLine) void install(true);
-      else window.addEventListener("online", () => void install(true), { once: true });
+      if (navigator.onLine) void install(false, false);
+      else window.addEventListener("online", () => void install(false, false), { once: true });
     };
     const here = document.documentElement.dataset.build;
     if (!record || record.user !== userId) {

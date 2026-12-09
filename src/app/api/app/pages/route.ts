@@ -11,13 +11,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * The pages most likely to be opened, for the device to have before they are
- * tapped: enough for the menu, the office and what is a tap away from them,
- * without every sign-in asking the server for hundreds of pages — a class
- * signing in together would ask for thousands at once. Anything else is kept
- * the first time it is opened (public/sw.js keeps up to 700).
+ * The pages most likely to be opened, for the phone app to have before they
+ * are tapped: the menu and one's own pages, no more. Everything else is kept
+ * the first time it is opened (public/sw.js). A longer list meant every
+ * sign-in, and every new version of the site, asked the server for up to two
+ * hundred pages per person — the main cause of slow pages when many people
+ * use the portal at once.
  */
-const MOST = 220;
+const MOST = 12;
 
 type Row = { id: string };
 

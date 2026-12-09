@@ -307,6 +307,15 @@
     "aboutClose": "Хорошо",
     "appVersion": "Версия приложения: {version}",
     "makers": "Создатели",
-    "updates": "Новости и объявления"
+    "updates": "Новости и объявления",
+    "bar": {
+      "dashboard": "Главная",
+      "teach": "Уроки",
+      "schedule": "Расписание",
+      "homework": "Задания",
+      "library": "Библиотека",
+      "notifications": "Оповещения",
+      "profile": "Профиль"
+    }
   }
 }

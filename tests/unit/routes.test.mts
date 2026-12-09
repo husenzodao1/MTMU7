@@ -24,9 +24,9 @@ describe("route classification used by the proxy", () => {
     assert.equal(isGuestOnlyPath("/confirm-email/anything"), false);
   });
 
-  it("keeps sign-in and password reset for guests", () => {
+  it("keeps sign-in for guests, and lets a signed-in person reset a forgotten password", () => {
     assert.equal(isGuestOnlyPath("/login"), true);
-    assert.equal(isGuestOnlyPath("/reset-password"), true);
+    assert.equal(isGuestOnlyPath("/reset-password"), false);
     assert.equal(isGuestOnlyPath("/dashboard"), false);
   });
 
@@ -39,7 +39,7 @@ describe("route classification used by the proxy", () => {
 describe("a signed-in visitor on the sign-in page", () => {
   it("is sent to the dashboard, because they are already in", () => {
     assert.equal(shouldRedirectSignedInAway("/login", new URLSearchParams()), true);
-    assert.equal(shouldRedirectSignedInAway("/reset-password", new URLSearchParams("next=/grades")), true);
+    assert.equal(shouldRedirectSignedInAway("/reset-password", new URLSearchParams("next=/grades")), false);
   });
 
   it("is left alone when the page is carrying a reason", () => {

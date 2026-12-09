@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Bell, CircleAlert, Search, ShieldCheck, ArrowLeftRight } from "lucide-react";
+import { Bell, CircleAlert, Search, Settings, ShieldCheck, ArrowLeftRight } from "lucide-react";
 import { BarIcon } from "@/components/shell/bar-icons";
+import { useFreshOnOpen } from "@/components/shell/fresh-on-open";
 import { useInstantNavigation } from "@/components/shell/instant-nav";
 import { PageInstaller } from "@/components/shell/page-installer";
 import { PullToRefresh } from "@/components/shell/pull-to-refresh";
@@ -311,7 +312,11 @@ function BottomBar({ items, pathname, goingTo, unread, rings }: { items: NavItem
               <Link
                 href={item.href}
                 aria-current={on ? "page" : undefined}
-                className={cn("bar-item flex min-h-14 flex-col items-center justify-start gap-0.5 px-1 pb-1 pt-1.5 text-xs", on ? "font-semibold text-brand-text" : "text-ink-muted")}
+                className={cn(
+                  "bar-item flex min-h-14 flex-col items-center justify-start gap-0.5 px-1 pb-1 pt-1.5",
+                  items.length > 4 ? "text-[0.6875rem]" : "text-xs",
+                  on ? "font-semibold text-brand-text" : "text-ink-muted"
+                )}
               >
                 <span className="flex h-8 w-[3.75rem] items-center justify-center">
                   <span className="relative" data-ring={item.key === "notifications" && rings > 0 ? rings % 2 ? "a" : "b" : undefined}>
@@ -319,7 +324,7 @@ function BottomBar({ items, pathname, goingTo, unread, rings }: { items: NavItem
                     {item.key === "notifications" ? <CountBadge count={unread} label={t("nav.notificationsUnread", { count: unread })} /> : null}
                   </span>
                 </span>
-                <span className="max-w-full truncate">{t(item.labelKey)}</span>
+                <span className="max-w-full truncate">{t(item.barLabelKey ?? item.labelKey)}</span>
               </Link>
             </li>
           );
@@ -332,6 +337,7 @@ function BottomBar({ items, pathname, goingTo, unread, rings }: { items: NavItem
 export function AppShell({ variant, school, user, groups, mobileBar, unreadNotifications, locale, switchHref, socials = [], children, footer }: ShellProps) {
   const t = useTranslations();
   const pathname = usePathname();
+  useFreshOnOpen(pathname);
 
   // What the retired messenger kept on this device goes (chat-leftovers.ts).
   useEffect(() => {
@@ -522,12 +528,24 @@ export function AppShell({ variant, school, user, groups, mobileBar, unreadNotif
               </Link>
             )}
 
-            {/* The face is the way to one's own profile — and from there, Settings (me-header.tsx). */}
+            {/* Settings: the gear, always at the top. */}
+            <Link
+              href="/settings"
+              className="shell-icon"
+              aria-label={t("nav.settings")}
+              aria-current={pathname === "/settings" ? "page" : undefined}
+            >
+              <Settings className="size-[1.125rem]" strokeWidth={1.75} aria-hidden />
+            </Link>
+
+            {/* The face is the way to one's own profile. On a phone in the portal
+                the profile is a tab of the bottom bar instead; on a computer and
+                in the office, which have no bar, it stays here. */}
             <Link
               href="/profile"
-              className="flex h-10 items-center gap-2 rounded-full px-0.5 hover:bg-surface-muted sm:pr-2"
+              className={cn("h-10 items-center gap-2 rounded-full px-0.5 hover:bg-surface-muted sm:pr-2", hasBar ? "hidden lg:flex" : "flex")}
               aria-label={t("nav.profile")}
-              aria-current={pathname === "/profile" || pathname === "/settings" ? "page" : undefined}
+              aria-current={pathname === "/profile" ? "page" : undefined}
             >
               <Avatar name={user.name} src={user.avatarUrl} size="sm" />
               <span className="hidden min-w-0 text-left sm:block">

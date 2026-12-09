@@ -15,7 +15,7 @@ export async function RegistrationNotice({
   stage,
   rejectionReason,
 }: {
-  stage: Exclude<PortalStage, "member" | "email_unconfirmed">;
+  stage: Exclude<PortalStage, "member">;
   rejectionReason?: string | null;
 }) {
   const t = await getTranslations("portal.dashboard.incomplete");

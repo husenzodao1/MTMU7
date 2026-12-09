@@ -45,6 +45,7 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
         <h1 className="text-2xl font-semibold">{t("title")}</h1>
         <p className="mb-5 mt-1 text-sm text-ink-secondary">{t("subtitle")}</p>
         <ResetRequestForm />
+        <p className="mt-4 text-sm text-ink-muted">{t("noEmail")}</p>
       </>
     );
   }

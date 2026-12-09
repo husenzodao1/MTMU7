@@ -2767,6 +2767,10 @@ html[data-native] nav.bar {
     background-color 0.2s ease,
     color 0.2s ease;
 }
+.shell-icon[aria-current="page"] {
+  color: var(--color-brand-text);
+  background: var(--color-surface-muted);
+}
 .shell-icon:hover {
   color: var(--color-ink);
   background: var(--color-surface-muted);

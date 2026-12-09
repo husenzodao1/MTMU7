@@ -307,6 +307,15 @@
     "aboutClose": "Хуб",
     "appVersion": "Версияи барнома: {version}",
     "makers": "Созандагон",
-    "updates": "Хабарҳо ва эълонҳо"
+    "updates": "Хабарҳо ва эълонҳо",
+    "bar": {
+      "dashboard": "Асосӣ",
+      "teach": "Таълим",
+      "schedule": "Ҷадвал",
+      "homework": "Вазифа",
+      "library": "Китобхона",
+      "notifications": "Огоҳӣ",
+      "profile": "Профил"
+    }
   }
 }

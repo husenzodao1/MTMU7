@@ -4,7 +4,7 @@ import {
   Bell, BookOpen, BookOpenCheck, CalendarClock, CalendarDays, CalendarRange, ClipboardCheck, ClipboardList, Contact,
   FileBarChart, FileText, FolderOpen, GraduationCap, Image, Landmark, LayoutDashboard, LineChart, Megaphone, MessageSquare,
   MessageSquareWarning, Newspaper, NotebookPen, Presentation, Radio, ScrollText, Settings, ShieldCheck, SquareStack,
-  Ticket, UserCheck, UserCog, Users, UsersRound, Globe, Activity, School, Building2, BookMarked, Headset,
+  Ticket, UserCheck, UserCog, UserRound, Users, UsersRound, Globe, Activity, School, Building2, BookMarked, Headset,
   type LucideIcon,
 } from "lucide-react";
 import type { IconName } from "@/components/shell/navigation";
@@ -52,6 +52,7 @@ const ICONS: Record<IconName, LucideIcon> = {
   analytics: LineChart,
   audit: ScrollText,
   settings: Settings,
+  profile: UserRound,
   status: Activity,
 };
 

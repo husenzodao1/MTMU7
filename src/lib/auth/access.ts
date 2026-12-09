@@ -216,6 +216,15 @@ export function canEnterAdmin(access: Access | null): boolean {
   return canAny(access, ADMIN_ENTRY_PERMISSIONS) || isPlatformAdmin(access);
 }
 
+/**
+ * Whether this person runs the office, not only posts a class announcement
+ * there: a teacher's announcements.create opens the office, but the
+ * dashboard's main button stays theirs (lessons), not the office's.
+ */
+export function runsTheOffice(access: Access | null): boolean {
+  return canAny(access, ADMIN_ENTRY_PERMISSIONS.filter((permission) => permission !== "announcements.create")) || isPlatformAdmin(access);
+}
+
 export function isPlatformAdmin(access: Access | null): boolean {
   return Boolean(access?.scopes.some((s) => s.scopeType === "platform" && s.scopeRole === "super_admin"));
 }

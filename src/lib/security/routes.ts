@@ -17,9 +17,11 @@ export const PORTAL_PREFIXES = [
  * Pages that make no sense for a signed-in visitor. "/confirm-email" is not one
  * of them: a session exists there by design, and the visitor is sent to it
  * precisely because they have one but have not yet proved the address.
- * Bouncing them back would loop between the two pages.
+ * Bouncing them back would loop between the two pages. Nor is
+ * "/reset-password": a signed-in person who forgot the current password
+ * reaches it from the profile and sets a new one by an emailed code.
  */
-export const GUEST_ONLY = ["/login", "/reset-password"] as const;
+export const GUEST_ONLY = ["/login"] as const;
 
 function matches(pathname: string, prefixes: readonly string[]): boolean {
   return prefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));

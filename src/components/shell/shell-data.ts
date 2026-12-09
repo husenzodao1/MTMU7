@@ -60,11 +60,15 @@ export async function portalShellNav(access: Access): Promise<{ groups: NavGroup
     items.splice(at, 0, { key: "myClass", href: "/my-class", icon: "students", labelKey: "nav.myClass" });
   }
   const pick = (key: string) => items.find((i) => i.key === key);
+  // Short names: five tabs share a phone's width.
+  const short = (item: NavItem | undefined): NavItem | undefined => (item ? { ...item, barLabelKey: `nav.bar.${item.key}` } : undefined);
   const mobileBar = [
-    pick("dashboard"),
-    pick("teach") ?? pick("schedule"),
-    pick("homework") ?? pick("library"),
-    pick("notifications"),
+    short(pick("dashboard")),
+    short(pick("teach") ?? pick("schedule")),
+    short(pick("homework") ?? pick("library")),
+    short(pick("notifications")),
+    // One's own page is a tab; Settings is the gear in the header.
+    short({ key: "profile", href: "/profile", icon: "profile", labelKey: "nav.profile" }),
   ].filter((i): i is NavItem => Boolean(i));
 
   return {

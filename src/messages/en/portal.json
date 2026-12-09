@@ -99,6 +99,10 @@
         "teacher": "Today’s lessons",
         "student": "Timetable",
         "parent": "My children"
+      },
+      "confirmEmail": {
+        "text": "Confirm {email} so you can recover your password.",
+        "action": "Confirm"
       }
     },
     "lessons": {

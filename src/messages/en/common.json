@@ -307,6 +307,15 @@
     "aboutClose": "OK",
     "appVersion": "App version: {version}",
     "makers": "Made by",
-    "updates": "News and notices"
+    "updates": "News and notices",
+    "bar": {
+      "dashboard": "Home",
+      "teach": "Teaching",
+      "schedule": "Timetable",
+      "homework": "Homework",
+      "library": "Library",
+      "notifications": "Alerts",
+      "profile": "Profile"
+    }
   }
 }

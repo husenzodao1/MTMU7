@@ -8,7 +8,7 @@ import type { Permission } from "@/lib/auth/permissions";
  * registration is unfinished still reaches the dashboard, which explains what
  * is missing instead of bouncing them between pages.
  */
-export type PortalStage = "member" | "profile_missing" | "pending" | "rejected" | "email_unconfirmed";
+export type PortalStage = "member" | "profile_missing" | "pending" | "rejected";
 
 export interface PortalSession {
   stage: PortalStage;
@@ -24,10 +24,10 @@ export async function getPortalSession(): Promise<PortalSession> {
     if (!access.isActive || access.status === "blocked") redirect("/login?reason=inactive");
     if (access.status === "pending") return { stage: "pending", access, userId: access.userId };
     if (access.status === "rejected") return { stage: "rejected", access, userId: access.userId };
-    // Checked here rather than in the proxy: /admin sits outside the (portal)
-    // group and reaches this through requireAdminArea, and the proxy
-    // deliberately avoids an auth round trip on every request.
-    if (!access.emailVerified) return { stage: "email_unconfirmed", access, userId: access.userId };
+    // An address the school wrote in an import is not proved yet, but it no
+    // longer keeps anybody out: the account was issued with its own login and
+    // password, and a wrong address must not lock a teacher or a pupil out of
+    // the portal. The dashboard asks for the code instead (dashboard/page.tsx).
     return { stage: "member", access, userId: access.userId };
   }
   const authUserId = await getAuthUserId();
@@ -43,7 +43,6 @@ export async function getPortalSession(): Promise<PortalSession> {
  */
 export async function requireAccess(): Promise<Access> {
   const session = await getPortalSession();
-  if (session.stage === "email_unconfirmed") redirect("/confirm-email");
   if (session.stage !== "member" || !session.access) redirect("/dashboard");
   return session.access;
 }

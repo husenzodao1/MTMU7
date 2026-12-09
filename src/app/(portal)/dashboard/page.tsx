@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { AttendanceSummary, GradeList, HomeworkDueList, LessonList } from "@/features/academic/components";
+import { beginEmailConfirmationAction } from "@/features/auth/actions";
 import { RegistrationNotice } from "@/features/auth/registration-notice";
 import { getMyChildren, getStudentOverview, getTeacherToday } from "@/features/academic/queries";
 import { getAdminDashboard } from "@/features/admin/dashboard-query";
 import { SetupGuide } from "@/features/admin/setup-guide";
-import { getSchoolFaces } from "@/features/dashboard/faces";
-import { FacesRibbon } from "@/features/dashboard/faces-ribbon";
 import { TeacherLessons } from "@/features/teach/teacher-lessons";
 import { GreetingCard } from "@/features/dashboard/greeting-card";
 import { EverythingSearch } from "@/features/search/everything-search";
@@ -20,7 +18,7 @@ import { splitLeadImage } from "@/components/ui/misc";
 import { markdownToPlainText } from "@/lib/content/markdown";
 import { buttonClasses } from "@/components/ui/button";
 import { Alert, Card, CardBody, CardHeader, CardTail, Metric } from "@/components/ui/surface";
-import { can, canAny, canEnterAdmin, hasModule, hasRole } from "@/lib/auth/access";
+import { can, canAny, canEnterAdmin, hasModule, hasRole, runsTheOffice } from "@/lib/auth/access";
 import { getPortalSession } from "@/lib/auth/guards";
 import { dayPart, formatDate, todayIso } from "@/lib/i18n/format";
 import { type Locale } from "@/lib/i18n/text";
@@ -36,9 +34,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const session = await getPortalSession();
   const t = await getTranslations("portal.dashboard");
 
-  // An unconfirmed address is a step, not a state to explain: there is one
-  // screen for it and it is the only thing this person can usefully do.
-  if (session.stage === "email_unconfirmed") redirect("/confirm-email");
 
   // An account left over from the days of self-registration still reaches this
   // page: the banner explains what is missing instead of bouncing the visitor
@@ -80,7 +75,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
   const showAnnouncements = hasModule(access, "announcements") && can(access, "announcements.view");
   const showNews = hasModule(access, "news") && can(access, "news.view");
-  const [teacher, student, children, admin, announcements, events, news, faces] = await Promise.all([
+  const [teacher, student, children, admin, announcements, events, news] = await Promise.all([
     isTeaching ? getTeacherToday(today) : Promise.resolve(null),
     isStudent ? getStudentOverview(undefined, today) : Promise.resolve(null),
     isParent ? getMyChildren() : Promise.resolve([]),
@@ -88,7 +83,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     showAnnouncements ? getVisibleAnnouncements(schoolId, 8) : Promise.resolve([]),
     hasModule(access, "events") && can(access, "events.view") ? getUpcomingEvents(schoolId, 8) : Promise.resolve([]),
     showNews ? getLatestNews(schoolId, 8) : Promise.resolve([]),
-    getSchoolFaces(),
   ]);
 
   const firstChild = children[0];
@@ -132,7 +126,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
     isTeaching && { href: "/teach", label: "teacher" },
     isStudent && { href: "/schedule", label: "student" },
     isParent && { href: "/children", label: "parent" },
-    canEnterAdmin(access) && { href: "/admin", label: "admin" },
+    runsTheOffice(access) && { href: "/admin", label: "admin" },
   ]
     .filter((action): action is { href: string; label: "teacher" | "student" | "parent" | "admin" } => Boolean(action))
     .slice(0, 2);
@@ -160,6 +154,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       />
 
       {welcome ? <Alert tone="success" className="mb-5">{t("welcome")}</Alert> : null}
+
+      {/* An address written by the school and not yet proved: asked for, never required. */}
+      {!access.emailVerified && !access.email.endsWith(".invalid") ? (
+        <Alert tone="info" className="mb-5" actions={
+            <form action={beginEmailConfirmationAction}>
+              <button type="submit" className={buttonClasses("secondary", "sm")}>{t("confirmEmail.action")}</button>
+            </form>
+          }>
+          {t("confirmEmail.text", { email: access.email })}
+        </Alert>
+      ) : null}
 
       {announcementCards.length > 0 || newsCards.length > 0 || eventCards.length > 0 ? (
         <Showcase announcements={announcementCards} news={newsCards} events={eventCards} />
@@ -290,14 +295,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           </div>
         ) : null}
       </div>
-
-      {faces && (faces.active.length > 0 || faces.graduates.length > 0) ? (
-        <FacesRibbon
-          active={faces.active}
-          graduates={faces.graduates}
-          labels={{ title: t("faces.title"), active: t("faces.active"), graduates: t("faces.graduates") }}
-        />
-      ) : null}
     </>
   );
 }

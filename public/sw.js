@@ -431,8 +431,9 @@ const NETWORK_FIRST = /^\/($|login|register|two-factor|confirm-email|forgot|rese
 /**
  * A page of the portal opens from the device at once whenever it is there —
  * installed after signing in (keep-pages) or kept from an earlier visit —
- * and its fresh copy is kept behind it for the next time; what is on the
- * screen changes only when its person pulls it down (pull-to-refresh.tsx).
+ * and its fresh copy is kept behind it for the next time; a moment later the
+ * page asks for its fresh data itself (fresh-on-open.ts), and a pull does
+ * the same at once (pull-to-refresh.tsx).
  * A copy of an older version of the site than the network last answered
  * with is asked of the network first, while there is a line (a newer version
  * cannot use the older one's data, nor the older one the newer's), and is
