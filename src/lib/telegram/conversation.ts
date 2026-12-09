@@ -1,6 +1,5 @@
 import "server-only";
-import { TELEGRAM_CHANNEL } from "@/lib/env.server";
-import { answerCallback, deleteMessage, editMessage, isChannelMember, sendMessage, sendPhoto, sendPhotoFile, TelegramError } from "@/lib/telegram/api";
+import { answerCallback, deleteMessage, editMessage, sendMessage, sendPhoto, sendPhotoFile, TelegramError } from "@/lib/telegram/api";
 import { renderReportCard } from "@/lib/telegram/report-card";
 import * as db from "@/lib/telegram/db";
 import {
@@ -18,8 +17,6 @@ import {
   reportCaption,
   reportMessage,
   startLanguage,
-  stillNotSubscribed,
-  welcome,
   words,
   type InlineKeyboard,
   type Loc,
@@ -28,9 +25,8 @@ import {
 /**
  * One update, start to finish.
  *
- * Two rules hold everywhere below. Nothing is shown to a chat that is not
- * following the school's channel, except the card that asks them to; and
- * nothing about a child is fetched with anything but the chat id, so the
+ * One rule holds everywhere below: nothing about a child is fetched with
+ * anything but the chat id, so the
  * database refuses a chat that asks about a pupil it was never given — a
  * callback button carries a pupil's id, and a button can be forged.
  */
@@ -60,24 +56,14 @@ function preferred(code?: string): string | undefined {
   return short === "ru" || short === "en" || short === "tg" ? short : undefined;
 }
 
-async function gate(chat: number, user: number, locale: Loc, schoolName?: string | null): Promise<boolean> {
-  const member = await isChannelMember(TELEGRAM_CHANNEL, user);
-  if (member === null) {
-    // The bot is not an administrator of the channel, or Telegram is having a
-    // bad minute. Either way a parent must not be locked out of their child's
-    // marks by a problem that is ours: the gate opens and the school is told by
-    // the log.
-    console.warn("Telegram channel membership unreadable", { channel: TELEGRAM_CHANNEL });
-    await db.setSubscribed(chat, true);
-    return true;
-  }
-  await db.setSubscribed(chat, member);
-  if (!member) {
-    const card = stillNotSubscribed(locale, TELEGRAM_CHANNEL);
-    await sendMessage(chat, card.text, { keyboard: card.keyboard });
-    void schoolName;
-    return false;
-  }
+/**
+ * Every parent may use the bot at once. It used to answer nobody who had not
+ * followed the school's channel first — one more step between a parent and
+ * their child's marks; the channel is still offered in the greeting, never
+ * required.
+ */
+async function gate(chat: number): Promise<boolean> {
+  await db.setSubscribed(chat, true);
   return true;
 }
 
@@ -135,7 +121,7 @@ async function handleText(chat: number, user: number, text: string, languageCode
     return;
   }
 
-  if (!(await gate(chat, user, locale))) return;
+  if (!(await gate(chat))) return;
 
   switch (trimmed) {
     case "/menu":
@@ -236,13 +222,17 @@ async function handleCallback(
     locale = asLocale(data.slice(3));
     await db.setLocale(chat, locale);
     await answerCallback(id, words(locale).languageSet);
-    const card = welcome(locale, TELEGRAM_CHANNEL);
-    await showCard(chat, messageId, card.text, card.keyboard);
+    // Straight on: the greeting, then the children or the question for one.
+    await gate(chat);
+    const fresh = await db.touchChat(chat);
+    await sendFirstGreeting(chat, locale, fresh.children.length > 0, context);
+    if (fresh.children.length > 0) await showMenu(chat, fresh);
+    else await db.setState(chat, "awaiting_child");
     return;
   }
 
   if (data === "check") {
-    const ok = await gate(chat, user, locale);
+    const ok = await gate(chat);
     await answerCallback(id);
     if (ok) {
       const fresh = await db.touchChat(chat);
@@ -256,7 +246,7 @@ async function handleCallback(
     return;
   }
 
-  if (!(await gate(chat, user, locale))) {
+  if (!(await gate(chat))) {
     await answerCallback(id);
     return;
   }
