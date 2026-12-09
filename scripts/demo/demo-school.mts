@@ -361,9 +361,8 @@ export function buildDemoSchool(seed = 20260901, domain = "demo-mtmu7.test"): De
       const birth = `${year}-${String(r.int(1, 12)).padStart(2, "0")}-${String(r.int(1, 28)).padStart(2, "0")}`;
       students.push({
         class_name: klass.name,
-        last_name: last,
-        first_name: first,
-        middle_name: patronymic(family.father.first!, male),
+        // The register keeps a pupil's name in one cell, surname first (templates.ts).
+        full_name: `${last} ${first} ${patronymic(family.father.first!, male)}`,
         date_of_birth: birth,
         gender: male ? "писар" : "духтар",
         email: klass.grade <= 5 ? "" : `${latin(first)}.${latin(last)}.${n}@${domain}`,

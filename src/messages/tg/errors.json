@@ -79,7 +79,8 @@
     "invalid_phone": "Рақами телефонро пурра нависед: на камтар аз 9 рақам.",
     "invalid_birth_year": "Соли таваллуд нодуруст аст.",
     "invalid_relationship": "Падар, модар ё васиро интихоб кунед.",
-    "invalid_workplace": "Ҷои кор хеле дароз аст."
+    "invalid_workplace": "Ҷои кор хеле дароз аст.",
+    "email_not_confirmed": "Аввал суроғаи почтаи электрониро тасдиқ кунед."
   },
   "validation": {
     "required": "Майдони ҳатмӣ.",

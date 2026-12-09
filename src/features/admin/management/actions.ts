@@ -198,7 +198,6 @@ export async function updateSchoolSettingsAction(_state: FormState, formData: Fo
     registration_open: formData.get("registrationOpen") === "on",
     registration_roles: registrationRoles,
     messaging_student_to_student: formData.get("studentToStudent") === "on",
-    messaging_students_create_groups: formData.get("studentsCreateGroups") === "on",
     attendance_correction_days: window,
   };
   const { error, count } = await supabase.from("schools").update({ settings }, { count: "exact" }).eq("id", access.school.id);

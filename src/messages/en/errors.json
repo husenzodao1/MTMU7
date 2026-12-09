@@ -79,7 +79,8 @@
     "invalid_phone": "Enter the full phone number: at least 9 digits.",
     "invalid_birth_year": "That year of birth is not right.",
     "invalid_relationship": "Choose father, mother or guardian.",
-    "invalid_workplace": "The workplace is too long."
+    "invalid_workplace": "The workplace is too long.",
+    "email_not_confirmed": "Confirm your email address first."
   },
   "validation": {
     "required": "This field is required.",

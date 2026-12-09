@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title, alternates: { canonical: "/" }, openGraph: { title, type: "website" } };
 }
 
-const FEATURES: FeatureKey[] = ["school", "parents", "chat", "support", "trust"];
+const FEATURES: FeatureKey[] = ["school", "parents", "whatsapp", "support", "trust"];
 
 /**
  * The front door, in two boxes on the night.

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Headset, LayoutDashboard, MessagesSquare, Send, ShieldCheck } from "lucide-react";
+import { Headset, LayoutDashboard, Send, ShieldCheck } from "lucide-react";
+import { WhatsAppIcon } from "@/components/site/social-icons";
 import { cn } from "@/lib/utils/cn";
 
-const ICONS = { school: LayoutDashboard, parents: Send, chat: MessagesSquare, support: Headset, trust: ShieldCheck } as const;
+const ICONS = { school: LayoutDashboard, parents: Send, whatsapp: WhatsAppIcon, support: Headset, trust: ShieldCheck } as const;
 export type FeatureKey = keyof typeof ICONS;
 
 /**

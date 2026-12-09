@@ -62,9 +62,9 @@
           "title": "Parents on Telegram",
           "body": "Every parent and guardian receives regular messages on Telegram — one after another, tied to the lesson schedule, with everything current about their child at the set time."
         },
-        "chat": {
-          "title": "Chats and groups",
-          "body": "Chats and group chats with all pupils, teachers and other accounts — with files, location, voice messages and text."
+        "whatsapp": {
+          "title": "Reach people on WhatsApp",
+          "body": "Teachers, parents and the school office reach one another in one tap on WhatsApp — from a profile or from search. A phone number is shown only to those the school allows."
         },
         "support": {
           "title": "Online support",

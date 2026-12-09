@@ -71,7 +71,6 @@ export default async function SchoolSettingsPage() {
             </Fieldset>
             <Fieldset legend={t("messaging")} description={t("messagingHint")}>
               <Checkbox name="studentToStudent" defaultChecked={settings.messaging_student_to_student !== false} label={t("studentToStudent")} description={t("studentToStudentHint")} />
-              <Checkbox name="studentsCreateGroups" defaultChecked={settings.messaging_students_create_groups === true} label={t("studentsCreateGroups")} />
             </Fieldset>
             <Fieldset legend={t("attendance")}>
               <TextField
