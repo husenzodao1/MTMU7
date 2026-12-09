@@ -135,10 +135,12 @@ export const getAccess = cache(async (): Promise<Access | null> => {
   const { data, error, mfaRequired } = await accessAnswer();
   if (mfaRequired) return null;
   if (error) {
-    // 401/403 is simply "not signed in"; anything else is a fault worth seeing
-    // rather than silently turning into a redirect back to the sign-in page.
+    // 401/403 is simply "not signed in", and so is 42501: a visitor without a
+    // session asks as the anonymous role, which may not call the function.
+    // Anything else is a fault worth seeing rather than silently turning into a
+    // redirect back to the sign-in page.
     const status = (error as { code?: string }).code ?? "";
-    if (!/^(401|403|PGRST301|PGRST302)$/.test(status)) {
+    if (!/^(401|403|42501|PGRST301|PGRST302)$/.test(status)) {
       console.error("[getAccess] get_my_access failed", { code: status, message: error.message });
     }
     return null;
