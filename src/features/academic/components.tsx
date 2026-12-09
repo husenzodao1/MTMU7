@@ -41,7 +41,7 @@ export async function LessonList({ lessons, emptyLabel, timeZone }: { lessons: S
           <div className="min-w-0 flex-1">
             <p className="font-medium text-ink">{pickText({ tg: lesson.subject_tg, ru: lesson.subject_ru, en: lesson.subject_en }, locale)}</p>
             <p className="text-sm text-ink-muted">
-              {[lesson.teacher, lesson.room ? t("room", { room: lesson.room }) : null].filter(Boolean).join(" · ")}
+              {[lesson.teacher, lesson.room ? t("room", { room: lesson.room }) : null].filter(Boolean).join(", ")}
             </p>
           </div>
           {moments[index] === "now" ? <Badge tone="brand" dot>{t("now")}</Badge> : moments[index] === "next" ? <Badge>{t("next")}</Badge> : null}
@@ -100,7 +100,7 @@ export async function GradeList({ grades }: { grades: StudentOverview["latest_gr
           <div className="min-w-0">
             <p className="font-medium text-ink">{pickText({ tg: grade.subject_tg, ru: grade.subject_ru, en: grade.subject_en }, locale)}</p>
             <p className="text-sm text-ink-muted">
-              {pickText({ tg: grade.assessment_tg, ru: grade.assessment_ru, en: grade.assessment_en }, locale)} · {formatShortDate(grade.grade_date, locale)}
+              {pickText({ tg: grade.assessment_tg, ru: grade.assessment_ru, en: grade.assessment_en }, locale)}, {formatShortDate(grade.grade_date, locale)}
             </p>
           </div>
           <Badge tone={scoreTone(grade.score, grade.max_score)} className="text-sm tabular">

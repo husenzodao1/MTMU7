@@ -56,7 +56,7 @@ export default async function TeachPage() {
                     {teacher.homework_due_soon.map((h) => (
                       <li key={h.id} className="py-2.5">
                         <Link href={`/teach/homework/${h.id}`} className="font-medium hover:text-brand-text hover:underline">{h.title}</Link>
-                        <p className="text-sm text-ink-muted">{h.class_name} · {formatDateTime(h.due_at, locale, timeZone)}</p>
+                        <p className="text-sm text-ink-muted">{h.class_name}, {formatDateTime(h.due_at, locale, timeZone)}</p>
                       </li>
                     ))}
                   </ul>

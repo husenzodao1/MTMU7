@@ -113,7 +113,7 @@ function renderInline(nodes: Inline[], keyPrefix: string): ReactNode[] {
                 {node.children.length > 0
                   ? renderInline(node.children, key)
                   : service
-                    ? [PLATFORM_NAME[service.platform], service.handle].filter(Boolean).join(" · ")
+                    ? [PLATFORM_NAME[service.platform], service.handle].filter(Boolean).join(", ")
                     : shortAddress(node.href)}
               </span>
             </a>

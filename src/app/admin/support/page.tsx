@@ -105,7 +105,7 @@ export default async function SupportInboxPage({ searchParams }: { searchParams:
                     >
                       {n.contact}
                     </a>
-                    <span className="text-ink-muted"> · {formatDateTime(n.created_at, locale, timeZone)}</span>
+                    <span className="text-ink-muted">, {formatDateTime(n.created_at, locale, timeZone)}</span>
                   </p>
                 </div>
                 <ResolveRequestButton id={n.id} done={n.status === "done"} />

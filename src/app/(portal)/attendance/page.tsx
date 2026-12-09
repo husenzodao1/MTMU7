@@ -73,7 +73,7 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <PageHeader title={t("title")} description={[`${context.firstName} ${context.lastName}`, context.className].filter(Boolean).join(" · ")} />
+      <PageHeader title={t("title")} description={[`${context.firstName} ${context.lastName}`, context.className].filter(Boolean).join(", ")} />
       <ChildSwitcher context={context} pathname="/attendance" />
       <YearSwitcher context={context} pathname="/attendance" />
       <div className="grid gap-5 lg:grid-cols-3">
@@ -96,8 +96,8 @@ export default async function AttendancePage({ searchParams }: { searchParams: P
                         <p className="font-medium tabular">{formatShortDate(record.attendance_date, locale)}</p>
                         <p className="text-sm text-ink-muted">
                           {subject ? pickName(subject, locale) : t("daily")}
-                          {record.period_number ? ` · ${t("period", { number: record.period_number })}` : ""}
-                          {record.minutes_late ? ` · ${t("minutesLate", { minutes: record.minutes_late })}` : ""}
+                          {record.period_number ? `, ${t("period", { number: record.period_number })}` : ""}
+                          {record.minutes_late ? `, ${t("minutesLate", { minutes: record.minutes_late })}` : ""}
                         </p>
                         {record.note ? <p className="text-sm text-ink-secondary">{record.note}</p> : null}
                       </div>

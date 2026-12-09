@@ -58,7 +58,7 @@ export default async function TeachAssignmentPage({ params, searchParams }: { pa
       <PageHeader
         breadcrumb={<Breadcrumb label={tt("breadcrumb")} items={[{ label: tt("title"), href: "/teach" }, { label: t("title"), href: "/teach/homework" }, { label: assignment.title }]} />}
         title={assignment.title}
-        description={`${cs.className} · ${cs.subjectName}`}
+        description={`${cs.className}, ${cs.subjectName}`}
         meta={<StatusBadge status={assignment.status} label={ts(assignment.status)} />}
       />
       {saved ? <Alert tone="success" className="mb-4">{t(`saved.${["publish", "archive", "restore"].includes(saved) ? saved : "draft"}`)}</Alert> : null}

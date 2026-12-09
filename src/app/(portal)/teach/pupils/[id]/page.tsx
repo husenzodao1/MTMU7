@@ -52,7 +52,7 @@ export default async function PupilCardPage({ params }: { params: Promise<{ id: 
       <PageHeader
         breadcrumb={<Breadcrumb label={tt("breadcrumb")} items={[{ label: tt("title"), href: "/teach" }, { label: name }]} />}
         title={name}
-        description={[current?.classes?.name, login].filter(Boolean).join(" · ")}
+        description={[current?.classes?.name, login].filter(Boolean).join(", ")}
       />
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]">
         <Card>

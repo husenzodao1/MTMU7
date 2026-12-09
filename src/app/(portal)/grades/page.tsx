@@ -79,7 +79,7 @@ export default async function GradesPage({ searchParams }: { searchParams: Promi
     <>
       <PageHeader
         title={t("title")}
-        description={[`${context.firstName} ${context.lastName}`, context.className].filter(Boolean).join(" · ")}
+        description={[`${context.firstName} ${context.lastName}`, context.className].filter(Boolean).join(", ")}
         actions={
           context.classId ? (
             <a href={`/report-cards${childQuery ? `?${childQuery.slice(0, -1)}` : ""}`} download className={buttonClasses("secondary", "sm")}>

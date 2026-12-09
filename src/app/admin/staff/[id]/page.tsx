@@ -65,7 +65,7 @@ export default async function AdminStaffMemberPage({ params, searchParams }: { p
       <PageHeader
         breadcrumb={<AdminBreadcrumb items={[{ label: t("title"), href: "/admin/staff" }, { label: name }]} />}
         title={name}
-        description={[t(`types.${staff.staff_type as "teacher"}`), staff.position].filter(Boolean).join(" · ")}
+        description={[t(`types.${staff.staff_type as "teacher"}`), staff.position].filter(Boolean).join(", ")}
         meta={<StatusBadge status={staff.status} label={ts(staff.status)} />}
         actions={can(access, "staff.archive") ? (
           <FormDialog action={setStaffStatusAction} trigger={<Button variant="secondary">{t("changeStatus")}</Button>} title={t("changeStatus")} submitLabel={tStudents("applyStatus")}>
@@ -120,7 +120,7 @@ export default async function AdminStaffMemberPage({ params, searchParams }: { p
                     const subject = a.subjects as { name_tg: string; name_ru: string | null; name_en: string | null } | null;
                     return (
                       <li key={a.id} className="py-2">
-                        <Link href={`/admin/classes/${klass.id}`} className="hover:text-brand-text hover:underline">{klass.name} · {subject ? pickName(subject, locale) : ""}</Link>
+                        <Link href={`/admin/classes/${klass.id}`} className="hover:text-brand-text hover:underline">{klass.name}, {subject ? pickName(subject, locale) : ""}</Link>
                       </li>
                     );
                   })}

@@ -81,7 +81,7 @@ export default async function HomeworkPage({ searchParams }: { searchParams: Pro
 
   return (
     <>
-      <PageHeader title={t("title")} description={[`${context.firstName} ${context.lastName}`, context.className].filter(Boolean).join(" · ")} />
+      <PageHeader title={t("title")} description={[`${context.firstName} ${context.lastName}`, context.className].filter(Boolean).join(", ")} />
       <ChildSwitcher context={context} pathname="/homework" />
       <TabNav
         label={t("views")}

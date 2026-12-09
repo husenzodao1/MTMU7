@@ -61,7 +61,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
       <PageHeader
         breadcrumb={<AdminBreadcrumb items={[{ label: t("title"), href: "/admin/accounts" }, { label: name }]} />}
         title={name}
-        description={`${details.public_id} · ${t(`kinds.${kind}`)}${details.student?.class_name ? ` · ${details.student.class_name}` : ""}`}
+        description={`${details.public_id}, ${t(`kinds.${kind}`)}${details.student?.class_name ? `, ${details.student.class_name}` : ""}`}
         meta={<StatusBadge status={details.status} label={ts(details.status as "active")} />}
         actions={
           <>
@@ -115,7 +115,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
               <p className="truncate text-lg font-semibold text-ink">{name}</p>
               <p className="truncate text-sm text-ink-muted">
                 <span className="font-mono tracking-wide">{details.public_id}</span>
-                {details.nickname ? ` · @${details.nickname}` : ""}
+                {details.nickname ? `, @${details.nickname}` : ""}
               </p>
             </div>
           </CardBody>
@@ -124,7 +124,7 @@ export default async function AccountPage({ params }: { params: Promise<{ id: st
               items={[
                 { term: t("lastLogin"), description: details.last_login_at ? formatDateTime(details.last_login_at, locale, timeZone) : t("never") },
                 { term: t("credentialsIssued"), description: details.credentials_issued_at ? formatDateTime(details.credentials_issued_at, locale, timeZone) : "—" },
-                ...(details.staff?.subjects.length ? [{ term: tCard("subjects"), description: details.staff.subjects.join(" · ") }] : []),
+                ...(details.staff?.subjects.length ? [{ term: tCard("subjects"), description: details.staff.subjects.join(", ") }] : []),
                 ...(details.staff?.subjects_note ? [{ term: t("fields.subjects_note"), description: details.staff.subjects_note }] : []),
               ]}
             />

@@ -65,14 +65,13 @@ export async function TeacherLessons({
                   down a line before the class and subject are squeezed into a
                   column a letter wide. */}
               <span className="min-w-[9rem] flex-1">
-                <span className="block font-medium">
-                  {lesson.class_name} · {pickText({ tg: lesson.subject_tg, ru: lesson.subject_ru, en: lesson.subject_en }, locale)}
+                {/* The subject first, the class under it: no two names strung on one line. */}
+                <span className="block font-medium">{pickText({ tg: lesson.subject_tg, ru: lesson.subject_ru, en: lesson.subject_en }, locale)}</span>
+                <span className="block text-sm text-ink-muted">
+                  {[tl("classLabel", { name: lesson.class_name }), lesson.room ? tl("room", { room: lesson.room }) : null, lesson.is_substitution ? t("substitution") : null]
+                    .filter(Boolean)
+                    .join(", ")}
                 </span>
-                {lesson.room || lesson.is_substitution ? (
-                  <span className="block text-sm text-ink-muted">
-                    {[lesson.room ? tl("room", { room: lesson.room }) : null, lesson.is_substitution ? t("substitution") : null].filter(Boolean).join(" · ")}
-                  </span>
-                ) : null}
               </span>
               {moment === "now" ? (
                 <Badge tone="brand" dot>{tl("now")}</Badge>

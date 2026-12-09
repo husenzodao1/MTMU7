@@ -160,7 +160,7 @@ export function PeopleImportWizard({
               {writtenColumns(template)
                 .filter((column) => !column.issued)
                 .map((column) => (column.required ? `${column.header}*` : column.header))
-                .join(" · ")}
+                .join(", ")}
             </p>
             <ul className="mt-3 space-y-1 text-ink-muted">
               {template.instructions.map((line) => (

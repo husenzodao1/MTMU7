@@ -126,7 +126,7 @@ export default async function AdminLibraryPage({ searchParams }: { searchParams:
               cell: (r) => (
                 <div>
                   <Link href={`/admin/library/${r.id}`} className="font-medium hover:text-brand-text hover:underline">{r.title}</Link>
-                  <p className="text-xs text-ink-muted">{[r.author, r.category_id ? categoryName.get(r.category_id) : null].filter(Boolean).join(" · ")}</p>
+                  <p className="text-xs text-ink-muted">{[r.author, r.category_id ? categoryName.get(r.category_id) : null].filter(Boolean).join(", ")}</p>
                 </div>
               ),
             },

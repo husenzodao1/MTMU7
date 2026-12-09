@@ -127,7 +127,7 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
                   <Link href={`/admin/news/${r.id}`} className="font-medium hover:text-brand-text hover:underline">{r.title}</Link>
                   <p className="text-xs text-ink-muted">
                     {(r.author as unknown as { first_name: string; last_name: string } | null) ? `${(r.author as unknown as { last_name: string }).last_name} ${(r.author as unknown as { first_name: string }).first_name}` : ""}
-                    {r.category_id && categoryName.get(r.category_id) ? ` · ${categoryName.get(r.category_id)}` : ""}
+                    {r.category_id && categoryName.get(r.category_id) ? `, ${categoryName.get(r.category_id)}` : ""}
                   </p>
                 </div>
               ),

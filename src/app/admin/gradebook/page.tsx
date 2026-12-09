@@ -192,13 +192,13 @@ export default async function AdminGradebookPage({ searchParams }: { searchParam
                       <div className="min-w-0">
                         <p className="truncate font-medium text-ink">{studentName}</p>
                         <p className="truncate text-xs text-ink-muted sm:hidden">
-                          {[cs.classes.name, subject, pickName(type, locale), term].filter(Boolean).join(" · ")}
+                          {[cs.classes.name, subject, pickName(type, locale), term].filter(Boolean).join(", ")}
                         </p>
                       </div>
                       <span className="hidden text-ink-secondary sm:block">{cs.classes.name}</span>
                       <span className="hidden truncate text-ink-secondary sm:block">{subject}</span>
                       <span className="hidden min-w-0 text-ink-secondary sm:block">
-                        <span className="block truncate">{pickName(type, locale)}{term ? ` · ${term}` : ""}</span>
+                        <span className="block truncate">{pickName(type, locale)}{term ? `, ${term}` : ""}</span>
                         <span className="block text-xs text-ink-muted tabular">{formatShortDate(g.grade_date, locale)}</span>
                       </span>
                       <span className="text-end font-semibold tabular">{formatNumber(g.score, locale)} / {formatNumber(g.max_score, locale)}</span>

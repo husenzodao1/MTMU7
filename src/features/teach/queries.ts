@@ -100,7 +100,7 @@ export const getMyClassSubjects = cache(async (userId: string, locale: Locale): 
     .map((row) => {
       const klass = row.classes as unknown as { name: string; grade_level: number };
       const subject = row.subjects as Named | null;
-      return { id: row.id, classId: row.class_id, label: `${klass.name} · ${subject ? pickName(subject, locale) : ""}`, grade: klass.grade_level };
+      return { id: row.id, classId: row.class_id, label: `${klass.name}, ${subject ? pickName(subject, locale) : ""}`, grade: klass.grade_level };
     })
     .sort((a, b) => a.grade - b.grade || a.label.localeCompare(b.label))
     .map(({ id, classId, label }) => ({ id, classId, label }));
@@ -137,11 +137,11 @@ export const getSchoolClassSubjects = cache(async (locale: Locale): Promise<Teac
       const klass = row.classes as unknown as { name: string; grade_level: number };
       const subject = row.subjects as Named | null;
       const teacher = row.staff as unknown as { last_name: string; first_name: string; employee_number: string | null } | null;
-      const who = teacher ? ` · ${teacher.last_name} ${teacher.first_name[0] ?? ""}.${teacher.employee_number ? ` (${teacher.employee_number})` : ""}` : "";
+      const who = teacher ? `, ${teacher.last_name} ${teacher.first_name[0] ?? ""}.${teacher.employee_number ? ` (${teacher.employee_number})` : ""}` : "";
       return {
         id: row.id,
         classId: row.class_id,
-        label: `${klass.name} · ${subject ? pickName(subject, locale) : ""}${who}`,
+        label: `${klass.name}, ${subject ? pickName(subject, locale) : ""}${who}`,
         grade: klass.grade_level,
       };
     })

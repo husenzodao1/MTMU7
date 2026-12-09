@@ -23,7 +23,7 @@ export async function ChildSwitcher({ context, pathname }: { context: StudentCon
                 )}
               >
                 {child.firstName} {child.lastName}
-                {child.className ? <span className="text-ink-muted">· {child.className}</span> : null}
+                {child.className ? <span className="text-ink-muted">{child.className}</span> : null}
               </Link>
             </li>
           );
@@ -58,7 +58,7 @@ export async function YearSwitcher({ context, pathname }: { context: StudentCont
                 )}
               >
                 {year.name}
-                {year.className ? <span className={active ? "font-normal" : "text-ink-muted"}>· {year.className}</span> : null}
+                {year.className ? <span className={active ? "font-normal" : "text-ink-muted"}>{year.className}</span> : null}
               </Link>
             </li>
           );

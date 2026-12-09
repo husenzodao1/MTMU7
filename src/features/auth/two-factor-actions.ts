@@ -63,7 +63,7 @@ export async function startTwoFactorAction(): Promise<ActionResult<Enrolment>> {
   for (const factor of list?.all ?? []) {
     if (factor.status !== "verified") await supabase.auth.mfa.unenroll({ factorId: factor.id });
   }
-  const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `МТМУ №7 · ${new Date().toISOString().slice(0, 10)}` });
+  const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: `МТМУ №7, ${new Date().toISOString().slice(0, 10)}` });
   if (error || !data || data.type !== "totp") return failure("errors.unexpected");
   return success(undefined, { factorId: data.id, qr: data.totp.qr_code, secret: data.totp.secret });
 }

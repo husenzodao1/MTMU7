@@ -106,7 +106,7 @@ export default async function AdminGuardiansPage({ searchParams }: { searchParam
               key: "contact",
               header: tp("contact"),
               // What the pupil entered (00081): the year of birth and the workplace with the number.
-              cell: (r) => <span className="text-sm">{[r.phone, r.email, r.birth_year, r.workplace].filter(Boolean).join(" · ") || "—"}</span>,
+              cell: (r) => <span className="text-sm">{[r.phone, r.email, r.birth_year, r.workplace].filter(Boolean).join(", ") || "—"}</span>,
             },
             {
               key: "children",

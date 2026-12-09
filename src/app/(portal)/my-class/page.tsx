@@ -42,7 +42,7 @@ export default async function MyClassPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader
-        title={`${t("myClassTitle")} · ${classes.map((c) => c.label).join(", ")}`}
+        title={`${t("myClassTitle")}, ${classes.map((c) => c.label).join(", ")}`}
         description={t("myClassDescription")}
         actions={
           <>
@@ -50,7 +50,7 @@ export default async function MyClassPage({ searchParams }: { searchParams: Prom
               <a key={c.value} href={`/report-cards?class=${c.value}`} download className={buttonClasses("secondary")}>
                 <FileDown aria-hidden />
                 {tr("classButton")}
-                {classes.length > 1 ? ` · ${c.label}` : ""}
+                {classes.length > 1 ? `, ${c.label}` : ""}
               </a>
             ))}
             {/* The class teacher's own workbook: pupils and their parents in,

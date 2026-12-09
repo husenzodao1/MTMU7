@@ -85,15 +85,15 @@
       "platforms": {
         "android": {
           "name": "Android",
-          "hint": "APK · прямая установка"
+          "hint": "APK, прямая установка"
         },
         "ios": {
           "name": "iPhone и iPad",
-          "hint": "На экран «Домой» · App Store"
+          "hint": "На экран «Домой», App Store"
         },
         "windows": {
           "name": "Windows",
-          "hint": "Для компьютера · .exe"
+          "hint": "Для компьютера, .exe"
         }
       }
     },

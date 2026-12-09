@@ -65,7 +65,7 @@ export default async function AdminMediaPage({ searchParams }: { searchParams: P
                   <img src={url} alt={asset.alt_text ?? ""} className="aspect-square w-full object-cover" loading="lazy" />
                   <div className="flex flex-1 flex-col gap-1 p-2.5 text-xs">
                     <p className="line-clamp-2 text-ink">{asset.alt_text}</p>
-                    <p className="text-ink-muted">{formatBytes(asset.size_bytes)} · {formatDate(asset.created_at, locale)}</p>
+                    <p className="text-ink-muted">{formatBytes(asset.size_bytes)}, {formatDate(asset.created_at, locale)}</p>
                     <label className="mt-1 block">
                       <span className="sr-only">{t("url")}</span>
                       <input readOnly value={url} className="w-full rounded border border-line bg-surface-muted px-1.5 py-1 font-mono text-[0.6875rem]" />

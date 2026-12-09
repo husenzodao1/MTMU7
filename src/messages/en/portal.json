@@ -87,7 +87,8 @@
       "substitution": "Substitution",
       "now": "Now",
       "next": "Next",
-      "shift": "Shift {shift}"
+      "shift": "Shift {shift}",
+      "classLabel": "Class {name}"
     },
     "schedule": {
       "title": "Timetable",

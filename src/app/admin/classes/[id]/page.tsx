@@ -83,7 +83,7 @@ export default async function AdminClassPage({ params }: { params: Promise<{ id:
       const teacher = cs.staff as unknown as (Person & { employee_number: string | null }) | null;
       return {
         id: cs.id,
-        subject: `${subject ? pickName(subject, locale) : ""}${cs.group_label ? ` · ${t("group", { group: cs.group_label })}` : ""}`,
+        subject: `${subject ? pickName(subject, locale) : ""}${cs.group_label ? `, ${t("group", { group: cs.group_label })}` : ""}`,
         teacher: teacher ? `${fullName(teacher)}${teacher.employee_number ? ` (${teacher.employee_number})` : ""}` : null,
       };
     })
@@ -94,7 +94,7 @@ export default async function AdminClassPage({ params }: { params: Promise<{ id:
       <PageHeader
         breadcrumb={<AdminBreadcrumb items={[{ label: t("title"), href: "/admin/classes" }, { label: klass.name }]} />}
         title={t("classTitle", { name: klass.name })}
-        description={[year?.name, t("studentsCount", { count: students.length }), t("shiftValue", { shift: klass.shift })].filter(Boolean).join(" · ")}
+        description={[year?.name, t("studentsCount", { count: students.length }), t("shiftValue", { shift: klass.shift })].filter(Boolean).join(", ")}
         actions={
           hasModule(access, "grades") && students.length > 0 ? (
             <a href={`/report-cards?class=${klass.id}`} download className={buttonClasses("secondary")}>

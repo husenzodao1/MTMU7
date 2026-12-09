@@ -25,14 +25,14 @@ export default async function MyClassPupilPage({ params }: { params: Promise<{ i
 
   return (
     <>
-      <PageHeader title={name} description={`${details.public_id} · ${details.student.class_name ?? ""}`} />
+      <PageHeader title={name} description={`${details.public_id}, ${details.student.class_name ?? ""}`} />
       <div className="mb-5 grid gap-5 lg:grid-cols-2">
         <Card>
           <CardBody className="flex items-center gap-4">
             <Avatar name={`${details.first_name} ${details.last_name}`} src={details.avatar_url} size="lg" />
             <div className="min-w-0">
               <p className="truncate text-lg font-semibold text-ink">{name}</p>
-              <p className="truncate text-sm text-ink-muted"><span className="font-mono">{details.public_id}</span>{details.nickname ? ` · @${details.nickname}` : ""}</p>
+              <p className="truncate text-sm text-ink-muted"><span className="font-mono">{details.public_id}</span>{details.nickname ? `, @${details.nickname}` : ""}</p>
             </div>
           </CardBody>
         </Card>

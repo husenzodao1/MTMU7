@@ -27,7 +27,7 @@ function summarize(values: unknown): string {
     .filter(([key]) => !/password|token|secret|content|body/i.test(key))
     .slice(0, 6)
     .map(([key, value]) => `${key}: ${typeof value === "object" ? JSON.stringify(value)?.slice(0, 60) : String(value).slice(0, 60)}`)
-    .join(" · ");
+    .join(", ");
 }
 
 export default async function AuditLogPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -76,7 +76,7 @@ export default async function AuditLogPage({ searchParams }: { searchParams: Pro
               <ol className="divide-y divide-line">
                 {data.map((entry) => {
                   const actor = entry.users as unknown as { first_name: string; last_name: string } | null;
-                  const details = [summarize(entry.new_values), summarize(entry.metadata)].filter(Boolean).join(" · ");
+                  const details = [summarize(entry.new_values), summarize(entry.metadata)].filter(Boolean).join(", ");
                   return (
                     <li key={entry.id} className="grid gap-1 px-5 py-3 sm:grid-cols-[11rem_1fr]">
                       <time dateTime={entry.created_at} className="text-sm text-ink-muted tabular">{formatDateTime(entry.created_at, locale, timeZone)}</time>

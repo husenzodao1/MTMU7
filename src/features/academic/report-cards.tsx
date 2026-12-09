@@ -250,7 +250,7 @@ export async function renderReportCards({
             ) : null}
 
             <Signatures items={[t("classTeacher"), t("director"), t("parent")]} stamp={t("stamp")} />
-            <PageFooter left={`${school} · ${card.name} · ${yearName}`} pageLabel={(page, total) => t("page", { page, total })} />
+            <PageFooter left={`${school}, ${card.name}, ${yearName}`} pageLabel={(page, total) => t("page", { page, total })} />
           </Page>
         );
       })}

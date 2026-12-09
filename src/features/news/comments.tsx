@@ -36,7 +36,7 @@ export async function NewsComments({ articleId }: { articleId: string }) {
 
   return (
     <Card as="section" className="mt-6">
-      <CardHeader title={`${t("comments")} · ${comments.length}`} />
+      <CardHeader title={`${t("comments")}, ${comments.length}`} />
       <CardBody className="space-y-5 p-5 sm:p-7">
         {comments.length === 0 ? (
           <p className="text-sm text-ink-muted">{t("noComments")}</p>

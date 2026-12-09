@@ -59,7 +59,7 @@ export default async function AdminBroadcastsPage() {
                     <span className="min-w-0">
                       <span className="block font-medium">{b.title}</span>
                       <span className="block text-sm text-ink-muted">
-                        {ta(b.audience_type as "school")} ·{" "}
+                        {ta(b.audience_type as "school")},{" "}
                         {b.status === "sent" && b.sent_at
                           ? t("sentSummary", { date: formatDateTime(b.sent_at, locale, timeZone), count: b.sent_count })
                           : b.scheduled_at

@@ -60,7 +60,7 @@ export default async function AnnouncementsPage() {
                   </div>
                   <p className="text-sm text-ink-muted tabular">
                     {formatDateTime(item.publishAt, locale)}
-                    {item.expiresAt ? ` · ${t("until", { date: formatDateTime(item.expiresAt, locale) })}` : ""}
+                    {item.expiresAt ? `, ${t("until", { date: formatDateTime(item.expiresAt, locale) })}` : ""}
                   </p>
                   <MarkdownBlocks blocks={rest} className="text-[1.0625rem]" />
                   {item.attachmentPath && item.attachmentName ? (

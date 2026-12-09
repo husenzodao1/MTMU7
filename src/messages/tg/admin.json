@@ -627,8 +627,8 @@
         "description": "Ҳамаи синфҳо як синф боло мераванд. Пеш аз тасдиқ бубинед, ки чӣ мешавад.",
         "submit": "Гузаронидан",
         "whatHappens": "Чӣ мешавад",
-        "moving": "{classes} синф як синф боло мераванд · {pupils} хонанда",
-        "leaving": "{classes} хатм мекунанд · {pupils} хонанда",
+        "moving": "{classes} синф як синф боло мераванд, {pupils} хонанда",
+        "leaving": "{classes} хатм мекунанд, {pupils} хонанда",
         "firstForms": "Синфҳои якуми нав: {classes}",
         "termsCopied": "{count} давра бо санаҳои имсола, як сол пас",
         "termsStandard": "4 чоряки муқаррарӣ",
@@ -714,7 +714,7 @@
       "archived": "Синф ба бойгонӣ гузаронида шуд.",
       "restored": "Синф барқарор шуд.",
       "emptyHint": "Синфҳои 1А … 11Д худкор ҳастанд. Рӯйхати хонандагонро аз Excel ворид кунед — ҳар хонанда ба синфи худ меафтад ва синф дар ин ҷо пайдо мешавад.",
-      "summary": "Соли таҳсил {year} · {classes} синф · {pupils} хонанда",
+      "summary": "Соли таҳсил {year}, {classes} синф, {pupils} хонанда",
       "importPupils": "Воридоти хонандагон (Excel)",
       "gradeHeading": "Синфи {grade}",
       "group": "гурӯҳи {group}",
@@ -809,7 +809,7 @@
       "isFinalHint": "Баҳоҳои чорякӣ ё солона, ки тасдиқро талаб мекунанд.",
       "isActive": "Фаъол",
       "final": "Ниҳоӣ",
-      "typeSummary": "Вазн {weight} · ҳадди аксар {max}"
+      "typeSummary": "Вазн {weight}, ҳадди аксар {max}"
     },
     "attendance": {
       "title": "Давомот",
@@ -820,7 +820,7 @@
       "registersHint": "Қайдҳои рӯзона ва қайдҳои дарсӣ барои ҳар синф.",
       "noClasses": "Дар соли таҳсили ҷорӣ синф нест.",
       "noStudents": "Хонанда нест",
-      "classSummary": "Хонандагон: {students} · қайдҳои дарсӣ: {lessons} · ғоиб: {absent} · дер: {late}",
+      "classSummary": "Хонандагон: {students}, қайдҳои дарсӣ: {lessons}, ғоиб: {absent}, дер: {late}",
       "dailyDone": "Қайди рӯзона пур шудааст",
       "dailyMissing": "Қайди рӯзона пур нашудааст",
       "openRegister": "Кушодани дафтар"
@@ -2031,7 +2031,7 @@
       "withAccount": "ҳисоб дорад",
       "codesTitle": "Рамзҳои боти волидон",
       "codesHint": "Барои як синф рамзҳоро зеркашӣ кунед ва ба волидон диҳед: онҳо ин рамзро дар бот ворид мекунанд.",
-      "summary": "{parents} волидон · {linked} хонанда дар Telegram",
+      "summary": "{parents} волидон, {linked} хонанда дар Telegram",
       "empty": "Волидон ҳанӯз илова нашудаанд",
       "emptyHint": "Волидонро дар корти хонанда илова кунед."
     },

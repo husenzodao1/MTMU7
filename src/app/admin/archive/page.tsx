@@ -156,7 +156,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
         id: row.id,
         subject: [pickName(row.subjects as unknown as { name_tg: string; name_ru: string | null; name_en: string | null }, locale), row.group_label]
           .filter(Boolean)
-          .join(" · "),
+          .join(", "),
         teacher: row.staff ? fullName(row.staff as unknown as Person) : null,
       });
       byClass.set(klass.id, entry);
@@ -241,7 +241,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
                       <span className="block truncate text-xs text-ink-muted">
                         {[tc.has(`categories.${d.category}`) ? tc(`categories.${d.category}`) : d.category, formatDate(d.created_at, locale, timeZone)]
                           .filter(Boolean)
-                          .join(" · ")}
+                          .join(", ")}
                       </span>
                     </span>
                     {d.status === "archived" ? <Badge tone="neutral">{t("archived")}</Badge> : null}

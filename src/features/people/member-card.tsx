@@ -105,10 +105,10 @@ export function MemberCardDialog({ seed, onClose }: { seed: MemberCardSeed | nul
     facts.push({
       icon: Award,
       label: tRoot("accounts.sections.positions"),
-      value: card.positions.map((p) => (tRoot.has(`accounts.positions.${p}`) ? tRoot(`accounts.positions.${p}`) : p)).join(" · "),
+      value: card.positions.map((p) => (tRoot.has(`accounts.positions.${p}`) ? tRoot(`accounts.positions.${p}`) : p)).join(", "),
     });
   }
-  if (subjects.length > 0) facts.push({ icon: BookOpen, label: t("subjects"), value: subjects.join(" · ") });
+  if (subjects.length > 0) facts.push({ icon: BookOpen, label: t("subjects"), value: subjects.join(", ") });
 
   return (
     <DialogPrimitive.Root open={seed !== null} onOpenChange={(open) => !open && onClose()}>

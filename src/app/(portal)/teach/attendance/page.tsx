@@ -57,7 +57,7 @@ export default async function TeachAttendancePage({ searchParams }: { searchPara
                     <li key={lesson.timetable_entry_id} className="flex flex-wrap items-center gap-3 py-2.5">
                       <span className="w-8 font-semibold tabular">{lesson.period_number}</span>
                       <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{lesson.class_name} · {pickText({ tg: lesson.subject_tg, ru: lesson.subject_ru, en: lesson.subject_en }, locale)}</span>
+                        <span className="block font-medium">{lesson.class_name}, {pickText({ tg: lesson.subject_tg, ru: lesson.subject_ru, en: lesson.subject_en }, locale)}</span>
                         {lesson.is_substitution ? <span className="text-sm text-ink-muted">{t("substitution")}</span> : null}
                       </span>
                       {lesson.cancelled_for_me ? (

@@ -65,9 +65,9 @@ describe("the report picture's contents", () => {
       ],
     };
     const model = reportCardModel("tg", results, "results");
-    assert.equal(model.dateLine, "Чоряки 1 · 01.09.2026 – 10.10.2026");
+    assert.equal(model.dateLine, "Чоряки 1, 01.09.2026 – 10.10.2026");
     assert.deepEqual(model.sections[0]!.rows.map((r) => [r.title, r.value, r.tone, r.detail]), [
-      ["Математика", "9.0", "great", "10  8 · ғоиб 1"],
+      ["Математика", "9.0", "great", "10  8, ғоиб 1"],
       ["Физика", "—", "plain", "—"],
     ]);
     assert.equal(model.average?.value, "9.0");

@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     // Absolute URLs for social previews; relative metadata stays relative without it.
     metadataBase: base ? new URL(base) : null,
-    title: { default: t("platformName"), template: `%s · ${t("platformName")}` },
+    title: { default: t("platformName"), template: `%s, ${t("platformName")}` },
     description: t("platformDescription"),
     applicationName: t("platformName"),
     formatDetection: { telephone: false },

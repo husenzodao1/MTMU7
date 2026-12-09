@@ -72,14 +72,14 @@ export default async function GradebookPage({
       items={[
         { label: tt("title"), href: "/teach" },
         { label: t("title"), href: "/teach/gradebook" },
-        { label: `${cs.className} · ${cs.subjectName}` },
+        { label: `${cs.className}, ${cs.subjectName}` },
       ]}
     />
   );
   if (!term) {
     return (
       <>
-        <PageHeader breadcrumb={breadcrumb} title={`${cs.className} · ${cs.subjectName}`} />
+        <PageHeader breadcrumb={breadcrumb} title={`${cs.className}, ${cs.subjectName}`} />
         <Card as="div">
           <EmptyState title={t("noTerms")} description={t("noTermsHint")} />
         </Card>
@@ -161,7 +161,7 @@ export default async function GradebookPage({
       typeId,
       heading: kind === "term" ? (ruledColumn?.label ?? t("termColumn")) : formatShortDate(date, locale),
       kind,
-      title: [formatShortDate(date, locale), ruledColumn?.label, type ? pickName(type, locale) : null].filter(Boolean).join(" · "),
+      title: [formatShortDate(date, locale), ruledColumn?.label, type ? pickName(type, locale) : null].filter(Boolean).join(", "),
       // A lesson still to come is closed until its day (00100).
       closed: kind === "lesson" && date > today,
     };
@@ -222,7 +222,7 @@ export default async function GradebookPage({
 
   return (
     <>
-      <PageHeader breadcrumb={breadcrumb} title={`${cs.className} · ${cs.subjectName}`} description={t("description")} />
+      <PageHeader breadcrumb={breadcrumb} title={`${cs.className}, ${cs.subjectName}`} description={t("description")} />
       {/* A year is one term now (00086); a school that set up quarters by
           hand still pages through them. */}
       {terms.length > 1 ? (
@@ -252,14 +252,14 @@ export default async function GradebookPage({
         <Card>
           {roster.length === 0 ? (
             <>
-              <CardHeader title={`${t("journal")} · ${cs.subjectName}`} description={t("journalHint")} />
+              <CardHeader title={`${t("journal")}, ${cs.subjectName}`} description={t("journalHint")} />
               <CardBody>
                 <EmptyState title={t("emptyRoster")} />
               </CardBody>
             </>
           ) : (
             <JournalGrid
-              title={`${t("journal")} · ${cs.subjectName}`}
+              title={`${t("journal")}, ${cs.subjectName}`}
               description={t("journalHint")}
               classSubjectId={cs.id}
               academicTermId={term.id}

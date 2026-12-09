@@ -128,7 +128,7 @@ export function AccountForm({
   // pupils' workbook (00088).
   const kindsOnOffer = editingKindLocked ? [initialKind] : details ? allowedKinds.filter((k) => k !== "student" && k !== "parent") : allowedKinds.filter((k) => k !== "parent");
 
-  const error = (name: string) => errors[name]?.map((key) => tRoot(key)).join(" · ");
+  const error = (name: string) => errors[name]?.map((key) => tRoot(key)).join(", ");
   const set = (name: keyof typeof fields) => (value: string) => setFields((current) => ({ ...current, [name]: value }));
 
   const input = (): AccountInput => {
@@ -367,8 +367,8 @@ export function AccountForm({
                 {children.map((c) => (
                   <li key={c.id} className="rounded-full border border-line bg-surface-muted/60 px-3 py-1 text-sm">
                     {c.name}
-                    {c.className ? <span className="text-ink-muted"> · {c.className}</span> : null}
-                    <span className="text-ink-muted"> · {t(`relationships.${c.relationship}`)}</span>
+                    {c.className ? <span className="text-ink-muted">, {c.className}</span> : null}
+                    <span className="text-ink-muted">, {t(`relationships.${c.relationship}`)}</span>
                   </li>
                 ))}
               </ul>
@@ -389,7 +389,7 @@ export function AccountForm({
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-ink">{typedName || t(`kinds.${kind}`)}</p>
               <p className="truncate text-xs text-ink-muted">
-                {[typedName ? t(`kinds.${kind}`) : null, kind === "student" ? chosenClass?.label : null, details?.public_id].filter(Boolean).join(" · ") || t(`kindHints.${kind}`)}
+                {[typedName ? t(`kinds.${kind}`) : null, kind === "student" ? chosenClass?.label : null, details?.public_id].filter(Boolean).join(", ") || t(`kindHints.${kind}`)}
               </p>
             </div>
           </div>

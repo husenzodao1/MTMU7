@@ -79,8 +79,8 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
     supabase.from("regions").select("id, code, name_tg, name_ru, name_en").order("code"),
     supabase.from("districts").select("id, region_id, code, name_tg, name_ru, name_en").order("code"),
   ]);
-  const regionOptions = (regions ?? []).map((r) => ({ value: r.id, label: `${r.code} · ${pickName(r, locale)}` }));
-  const districtOptions = (districts ?? []).map((d) => ({ value: d.id, label: `${d.code} · ${pickName(d, locale)}` }));
+  const regionOptions = (regions ?? []).map((r) => ({ value: r.id, label: `${r.code}, ${pickName(r, locale)}` }));
+  const districtOptions = (districts ?? []).map((d) => ({ value: d.id, label: `${d.code}, ${pickName(d, locale)}` }));
 
   if (tab === "schools") {
     const { data: schools } = await supabase.from("schools").select("id, slug, short_name, code, id_prefix, status, region_id, district_id").order("short_name");
@@ -132,7 +132,7 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
                 <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
                   <span>
                     <span className="font-medium">{s.short_name}</span>
-                    <span className="block font-mono text-xs text-ink-muted">{s.slug} · {s.id_prefix}{s.code ? ` · ${s.code}` : ""}</span>
+                    <span className="block font-mono text-xs text-ink-muted">{s.slug}, {s.id_prefix}{s.code ? `, ${s.code}` : ""}</span>
                   </span>
                   <span className="flex items-center gap-2">
                     <StatusBadge status={s.status} label={ts(s.status as "active")} />
@@ -175,7 +175,7 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
             } />
             <CardBody>
               <ul className="divide-y divide-line text-sm">
-                {(regions ?? []).map((r) => <li key={r.id} className="py-2"><span className="font-mono text-ink-muted">{r.code}</span> · {pickName(r, locale)}</li>)}
+                {(regions ?? []).map((r) => <li key={r.id} className="py-2"><span className="font-mono text-ink-muted">{r.code}</span>, {pickName(r, locale)}</li>)}
               </ul>
             </CardBody>
           </Card>
@@ -192,7 +192,7 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
             } />
             <CardBody>
               <ul className="divide-y divide-line text-sm">
-                {(districts ?? []).map((d) => <li key={d.id} className="py-2"><span className="font-mono text-ink-muted">{d.code}</span> · {pickName(d, locale)}</li>)}
+                {(districts ?? []).map((d) => <li key={d.id} className="py-2"><span className="font-mono text-ink-muted">{d.code}</span>, {pickName(d, locale)}</li>)}
               </ul>
             </CardBody>
           </Card>
@@ -241,7 +241,7 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
                       <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3">
                         <span>
                           <span className="font-medium">{user ? `${user.last_name} ${user.first_name}` : s.user_id}</span>
-                          <span className="block text-sm text-ink-muted">{t(`scopeRoles.${s.scope_role as "district_admin"}`)} · {target}</span>
+                          <span className="block text-sm text-ink-muted">{t(`scopeRoles.${s.scope_role as "district_admin"}`)}, {target}</span>
                         </span>
                         {s.user_id !== access.userId ? (
                           <ConfirmAction action={revokeScopeAction} fields={{ id: s.id }} title={t("revokeTitle")} confirmLabel={t("revoke")} trigger={<Button variant="ghost" size="icon-sm" aria-label={t("revoke")}><Trash2 aria-hidden /></Button>} />

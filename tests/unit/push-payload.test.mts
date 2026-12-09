@@ -17,7 +17,7 @@ const base: MessagePushSource = {
 describe("push for a message", () => {
   it("names a photo as a photo, with its caption when it has one", () => {
     assert.equal(messagePush({ ...base, type: "image", preview: "" }, "u2", "tg").body, "📷 Сурат");
-    assert.equal(messagePush({ ...base, type: "image", preview: "Тахта" }, "u2", "ru").body, "📷 Фото · Тахта");
+    assert.equal(messagePush({ ...base, type: "image", preview: "Тахта" }, "u2", "ru").body, "📷 Фото, Тахта");
     assert.equal(messagePush({ ...base, type: "image", preview: "  " }, "u2", "en").body, "📷 Photo");
   });
 

@@ -68,7 +68,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       subjects: pickText({ tg: row.subjects_tg, ru: row.subjects_ru, en: row.subjects_en }, locale),
       phone: row.phone,
     }));
-    subtitle = [context.viewer === "guardian" ? `${context.firstName} ${context.lastName}` : null, context.className].filter(Boolean).join(" · ");
+    subtitle = [context.viewer === "guardian" ? `${context.firstName} ${context.lastName}` : null, context.className].filter(Boolean).join(", ");
     slots = (data ?? []).map((e) => ({
       key: e.timetable_entry_id ?? `${e.day_of_week}-${e.period_number}`,
       day: e.day_of_week ?? 0,
@@ -77,7 +77,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       start: e.start_time,
       end: e.end_time,
       subject: pickText({ tg: e.subject_tg, ru: e.subject_ru, en: e.subject_en }, locale),
-      detail: [e.teacher_name, e.room_name ? t("room", { room: e.room_name }) : null].filter(Boolean).join(" · "),
+      detail: [e.teacher_name, e.room_name ? t("room", { room: e.room_name }) : null].filter(Boolean).join(", "),
     }));
   } else if (canAny(access, ["grades.enter", "attendance.mark"])) {
     const { data } = await supabase.rpc("my_teaching_timetable");
@@ -89,7 +89,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       period: e.period_number ?? 0,
       start: e.start_time,
       end: e.end_time,
-      subject: `${e.class_name} · ${pickText({ tg: e.subject_tg, ru: e.subject_ru, en: e.subject_en }, locale)}`,
+      subject: `${e.class_name}, ${pickText({ tg: e.subject_tg, ru: e.subject_ru, en: e.subject_en }, locale)}`,
       detail: e.room_name ? t("room", { room: e.room_name }) : "",
     }));
   }
@@ -125,12 +125,12 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
             {substitutions.map((change) => (
               <li key={change.key} className="flex flex-wrap items-baseline gap-x-2 text-ink">
                 <span className="tabular text-xs text-ink-muted">
-                  {tc(`weekdaysShort.${new Date(`${change.date}T12:00:00Z`).getUTCDay() || 7}`)} {formatShortDate(change.date, locale).slice(0, 5)} · {t("lessonNumber", { number: change.period })}
+                  {tc(`weekdaysShort.${new Date(`${change.date}T12:00:00Z`).getUTCDay() || 7}`)} {formatShortDate(change.date, locale).slice(0, 5)}, {t("lessonNumber", { number: change.period })}
                 </span>
                 <span className="font-medium">{change.subject}</span>
                 <span className="text-ink-secondary">
                   {change.teacher ? t("takenBy", { name: change.teacher }) : t("noTeacherYet")}
-                  {change.room ? ` · ${t("room", { room: change.room })}` : ""}
+                  {change.room ? `, ${t("room", { room: change.room })}` : ""}
                 </span>
               </li>
             ))}

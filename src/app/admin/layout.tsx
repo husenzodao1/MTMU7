@@ -23,7 +23,7 @@ async function keepTheYearCurrent(): Promise<void> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("admin.nav");
-  return { title: { template: `%s · ${t("title")}`, default: t("title") }, robots: { index: false, follow: false } };
+  return { title: { template: `%s, ${t("title")}`, default: t("title") }, robots: { index: false, follow: false } };
 }
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

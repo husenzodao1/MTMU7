@@ -43,7 +43,7 @@ export async function reportPdf({
             rows={rows.map((row) => row.map(cell))}
           />
         )}
-        <PageFooter left={`${school} · ${title}`} pageLabel={(page, total) => t("page", { page, total })} />
+        <PageFooter left={`${school}, ${title}`} pageLabel={(page, total) => t("page", { page, total })} />
       </Page>
     </Document>
   );

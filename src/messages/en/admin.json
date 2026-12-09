@@ -627,8 +627,8 @@
         "description": "Every class moves up a year. See what will happen before you confirm.",
         "submit": "Move up",
         "whatHappens": "What will happen",
-        "moving": "{classes} classes move up a year · {pupils} pupils",
-        "leaving": "{classes} leave school · {pupils} pupils",
+        "moving": "{classes} classes move up a year, {pupils} pupils",
+        "leaving": "{classes} leave school, {pupils} pupils",
         "firstForms": "New first forms: {classes}",
         "termsCopied": "{count} terms on this year's dates, a year later",
         "termsStandard": "The usual 4 quarters",
@@ -714,7 +714,7 @@
       "archived": "The class has been archived.",
       "restored": "The class has been restored.",
       "emptyHint": "Classes 1А … 11Д exist by themselves. Import the pupils from Excel — each lands in their class and the class appears here.",
-      "summary": "School year {year} · {classes} classes · {pupils} pupils",
+      "summary": "School year {year}, {classes} classes, {pupils} pupils",
       "importPupils": "Import pupils (Excel)",
       "gradeHeading": "Form {grade}",
       "group": "group {group}",
@@ -809,7 +809,7 @@
       "isFinalHint": "Term or annual grades that require approval.",
       "isActive": "Active",
       "final": "Final",
-      "typeSummary": "Weight {weight} · maximum {max}"
+      "typeSummary": "Weight {weight}, maximum {max}"
     },
     "attendance": {
       "title": "Attendance",
@@ -820,7 +820,7 @@
       "registersHint": "Daily registers and lesson marks recorded for each class.",
       "noClasses": "No classes in the current academic year.",
       "noStudents": "No students",
-      "classSummary": "{students} students · {lessons} lesson marks · absent {absent} · late {late}",
+      "classSummary": "{students} students, {lessons} lesson marks, absent {absent}, late {late}",
       "dailyDone": "Daily register complete",
       "dailyMissing": "Daily register incomplete",
       "openRegister": "Open register"
@@ -2031,7 +2031,7 @@
       "withAccount": "has an account",
       "codesTitle": "Codes for the parents' bot",
       "codesHint": "Download a class's codes and hand them to the parents: they type the code into the bot.",
-      "summary": "{parents} parents · {linked} pupils on Telegram",
+      "summary": "{parents} parents, {linked} pupils on Telegram",
       "empty": "No parents yet",
       "emptyHint": "Add parents from a pupil's card."
     },

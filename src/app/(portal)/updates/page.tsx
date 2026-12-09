@@ -114,7 +114,7 @@ export default async function UpdatesPage({ searchParams }: { searchParams: Prom
       anchor: `e-${e.id}`,
       kind: "event" as const,
       title: e.title,
-      excerpt: [e.location, e.description ? markdownToPlainText(e.description, 220) : null].filter(Boolean).join(" · "),
+      excerpt: [e.location, e.description ? markdownToPlainText(e.description, 220) : null].filter(Boolean).join(", "),
       image: publicMediaUrl(e.imagePath),
       href: null,
       at: e.startsAt,
@@ -200,7 +200,7 @@ export default async function UpdatesPage({ searchParams }: { searchParams: Prom
                   <span className="updates-kicker">
                     <Icon aria-hidden />
                     {kinds(item.kind)}
-                    {item.at ? <span className="text-ink-muted"> · {formatDate(item.at, locale)}</span> : null}
+                    {item.at ? <span className="text-ink-muted">, {formatDate(item.at, locale)}</span> : null}
                   </span>
                   <span className="updates-title">{item.title}</span>
                   {item.excerpt ? <span className="updates-excerpt">{item.excerpt}</span> : null}

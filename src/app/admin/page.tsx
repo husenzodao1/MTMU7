@@ -67,7 +67,7 @@ export default async function AdminDashboardPage() {
     <>
       <PageHeader
         title={t("title")}
-        description={[access.school!.shortName, data.academic_year ? t("year", { year: data.academic_year.name }) : null, data.current_term ? t("term", { term: data.current_term.name }) : null].filter(Boolean).join(" · ")}
+        description={[access.school!.shortName, data.academic_year ? t("year", { year: data.academic_year.name }) : null, data.current_term ? t("term", { term: data.current_term.name }) : null].filter(Boolean).join(", ")}
       />
 
       <SetupGuide data={data} className="mb-5" />

@@ -1,6 +1,6 @@
 /**
  * Which service an address belongs to, and whose page on it, so that a link
- * reads as what it is — the Telegram mark and «Telegram · @mtmu7» — rather
+ * reads as what it is — the Telegram mark and «Telegram, @mtmu7» — rather
  * than as a line of letters. Used for the links in news and announcements
  * (components/ui/misc.tsx) and for the accounts people add to their profiles
  * (features/profile/social-accounts.tsx).

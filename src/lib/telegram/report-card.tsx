@@ -95,7 +95,7 @@ function Card({ model }: { model: CardModel }) {
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ display: "flex", width: 18, height: 18, borderRadius: 999, background: "#ffb547" }} />
           <div style={{ display: "flex", fontSize: 26, letterSpacing: 3, textTransform: "uppercase", opacity: 0.75 }}>
-            {model.title} · {model.dateLine}
+            {model.title}, {model.dateLine}
           </div>
         </div>
         <div style={{ display: "flex", marginTop: 26, fontSize: 60, fontWeight: 700, lineHeight: 1.1 }}>{model.child}</div>

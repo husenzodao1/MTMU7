@@ -88,9 +88,9 @@ export function messagePush(source: MessagePushSource, readerId: string, locale:
   const sender = source.sender?.trim() || w.someone;
   const text =
     source.type === "location"
-      ? w.location + (source.preview.trim() ? ` · ${source.preview.trim()}` : "")
+      ? w.location + (source.preview.trim() ? `, ${source.preview.trim()}` : "")
       : source.type === "image"
-        ? w.photo + (source.preview.trim() ? ` · ${source.preview.trim()}` : "")
+        ? w.photo + (source.preview.trim() ? `, ${source.preview.trim()}` : "")
         : source.type === "file"
           ? source.preview.trim() ? `📎 ${source.preview.trim()}` : w.attachment
           : source.type === "audio"

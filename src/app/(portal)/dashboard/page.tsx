@@ -112,7 +112,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
   const eventCards: ShowcaseCard[] = events.map((item) => ({
     id: item.id,
     title: item.title,
-    excerpt: [item.location, item.description ? markdownToPlainText(item.description, 120) : null].filter(Boolean).join(" · "),
+    excerpt: [item.location, item.description ? markdownToPlainText(item.description, 120) : null].filter(Boolean).join(", "),
     image: publicMediaUrl(item.imagePath),
     href: `/updates?type=event#e-${item.id}`,
     date: formatDate(item.startsAt, locale),
@@ -238,7 +238,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                         <li key={child.id}>
                           <Link href={`/children/${child.id}`} className={buttonClasses("secondary", "sm")}>
                             {child.firstName} {child.lastName}
-                            {child.className ? <span className="text-ink-muted">· {child.className}</span> : null}
+                            {child.className ? <span className="text-ink-muted">{child.className}</span> : null}
                           </Link>
                         </li>
                       ))}

@@ -83,7 +83,7 @@ export default async function AdminStudentPage({ params, searchParams }: { param
       <PageHeader
         breadcrumb={<AdminBreadcrumb items={[{ label: t("title"), href: "/admin/students" }, { label: name }]} />}
         title={name}
-        description={[student.student_number, activeClass ? tp("classValue", { name: activeClass.name }) : t("withoutClass")].filter(Boolean).join(" · ")}
+        description={[student.student_number, activeClass ? tp("classValue", { name: activeClass.name }) : t("withoutClass")].filter(Boolean).join(", ")}
         meta={<StatusBadge status={student.status} label={ts(student.status)} />}
         actions={
           can(access, "students.archive") ? (
@@ -152,7 +152,7 @@ export default async function AdminStudentPage({ params, searchParams }: { param
                     {(enrollments ?? []).map((e) => (
                       <li key={e.id} className="flex flex-wrap justify-between gap-2">
                         <span>
-                          {(e.classes as { name: string } | null)?.name} · {(e.academic_years as { name: string } | null)?.name}
+                          {(e.classes as { name: string } | null)?.name}, {(e.academic_years as { name: string } | null)?.name}
                           <span className="block text-xs text-ink-muted">{formatDate(e.enrolled_on, locale)} — {e.left_on ? formatDate(e.left_on, locale) : t("present")}</span>
                         </span>
                         <StatusBadge status={e.status} label={ts(e.status)} />
@@ -176,7 +176,7 @@ export default async function AdminStudentPage({ params, searchParams }: { param
                       name="guardianId"
                       label={t("existingGuardian")}
                       placeholder={t("newGuardianOption")}
-                      options={(guardianOptions.data ?? []).filter((g) => !linkedIds.has(g.id)).map((g) => ({ value: g.id, label: `${fullName(g)}${g.phone ? ` · ${g.phone}` : ""}` }))}
+                      options={(guardianOptions.data ?? []).filter((g) => !linkedIds.has(g.id)).map((g) => ({ value: g.id, label: `${fullName(g)}${g.phone ? `, ${g.phone}` : ""}` }))}
                     />
                     <fieldset className="space-y-3 rounded-md border border-line p-3">
                       <legend className="px-1 text-sm font-medium">{t("newGuardian")}</legend>
@@ -203,7 +203,7 @@ export default async function AdminStudentPage({ params, searchParams }: { param
                           <span className="block font-medium">{fullName(link.guardians)}</span>
                           <span className="block text-sm text-ink-muted">
                             {tr(link.relationship as (typeof GUARDIAN_RELATIONSHIPS)[number])}
-                            {link.guardians.phone ? ` · ${link.guardians.phone}` : ""}
+                            {link.guardians.phone ? `, ${link.guardians.phone}` : ""}
                           </span>
                           <span className="mt-1 flex flex-wrap gap-1">
                             {link.is_primary ? <Badge tone="brand">{t("primaryContact")}</Badge> : null}

@@ -99,7 +99,7 @@ export default async function ParentsTelegramPage({ searchParams }: { searchPara
                           <Link href={`/admin/accounts/${pupil.id}`} className="font-semibold text-ink hover:text-brand-text hover:underline">
                             {pupil.last_name} {pupil.first_name}
                           </Link>
-                          <p className="text-xs text-ink-muted">{pupil.class_name ?? "—"} · <span className="font-mono">{pupil.public_id}</span></p>
+                          <p className="text-xs text-ink-muted">{pupil.class_name ?? "—"}, <span className="font-mono">{pupil.public_id}</span></p>
                         </div>
                         <span
                           className={cn(
@@ -108,7 +108,7 @@ export default async function ParentsTelegramPage({ searchParams }: { searchPara
                           )}
                         >
                           <Send className="size-3.5" aria-hidden />
-                          {telegram ? `${t("parents.linked")} · ${telegram}` : t("parents.notLinked")}
+                          {telegram ? `${t("parents.linked")}, ${telegram}` : t("parents.notLinked")}
                         </span>
                       </div>
                       {parents.length > 0 ? (
@@ -116,8 +116,8 @@ export default async function ParentsTelegramPage({ searchParams }: { searchPara
                           {parents.map((link) => (
                             <li key={link.guardians?.id ?? link.relationship} className="rounded-xl bg-surface-muted/60 px-3 py-1.5 text-sm">
                               <span className="font-medium text-ink">{link.guardians?.last_name} {link.guardians?.first_name}</span>
-                              <span className="text-ink-muted"> · {t(`relationships.${link.relationship}` as "relationships.mother")}</span>
-                              {link.guardians?.phone ? <span className="text-ink-muted"> · {link.guardians.phone}</span> : null}
+                              <span className="text-ink-muted">, {t(`relationships.${link.relationship}` as "relationships.mother")}</span>
+                              {link.guardians?.phone ? <span className="text-ink-muted">, {link.guardians.phone}</span> : null}
                               <span className={cn("ms-1.5 text-xs", link.guardians?.user_id ? "text-success-700" : "text-ink-muted")}>
                                 ({link.guardians?.user_id ? t("parents.withAccount") : t("parents.noAccount")})
                               </span>

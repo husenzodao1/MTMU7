@@ -20,7 +20,7 @@ export function SubjectsImportWizard() {
         outcome.valid ? (
           <Alert tone="info" title={t("subjects.planTitle")}>
             {t("subjects.plan", { created: outcome.created, updated: outcome.updated })}
-            {outcome.newSubjects.length > 0 ? <span className="mt-1 block text-ink-secondary">{outcome.newSubjects.join(" · ")}</span> : null}
+            {outcome.newSubjects.length > 0 ? <span className="mt-1 block text-ink-secondary">{outcome.newSubjects.join(", ")}</span> : null}
           </Alert>
         ) : null
       }

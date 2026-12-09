@@ -87,7 +87,8 @@
       "substitution": "Ивазкунӣ",
       "now": "Ҳозир",
       "next": "Навбатӣ",
-      "shift": "Басти {shift}"
+      "shift": "Басти {shift}",
+      "classLabel": "Синфи {name}"
     },
     "schedule": {
       "title": "Ҷадвали дарсҳо",

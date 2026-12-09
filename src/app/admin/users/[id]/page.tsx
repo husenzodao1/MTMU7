@@ -82,7 +82,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
       <PageHeader
         breadcrumb={<AdminBreadcrumb items={[{ label: t("title"), href: "/admin/users" }, { label: name }]} />}
         title={name}
-        description={`${user.email} · ${user.public_id}`}
+        description={`${user.email}, ${user.public_id}`}
         meta={<StatusBadge status={user.status} label={ts(user.status as "active")} />}
         actions={
           canChangeStatus ? (
@@ -165,7 +165,7 @@ export default async function AdminUserPage({ params }: { params: Promise<{ id: 
                       <p className="font-medium">{t.has(`historyActions.${h.action}`) ? t(`historyActions.${h.action}`) : h.action}{h.new_value ? ` → ${h.new_value}` : ""}</p>
                       <p className="text-ink-muted">
                         {formatDateTime(h.created_at, locale, timeZone)}
-                        {h.performed_by ? ` · ${h.performed_by.first_name} ${h.performed_by.last_name}` : ""}
+                        {h.performed_by ? `, ${h.performed_by.first_name} ${h.performed_by.last_name}` : ""}
                       </p>
                       {h.notes ? <p className="mt-0.5 text-ink-secondary">{h.notes}</p> : null}
                     </li>

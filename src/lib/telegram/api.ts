@@ -59,7 +59,7 @@ async function call<T>(method: string, body: Record<string, unknown>): Promise<T
 export function sendMessage(
   chatId: number,
   text: string,
-  options: { keyboard?: InlineKeyboard; preview?: boolean } = {}
+  options: { keyboard?: InlineKeyboard; preview?: boolean; replyKeyboard?: string[][] } = {}
 ): Promise<{ message_id: number }> {
   return call("sendMessage", {
     chat_id: chatId,
@@ -67,6 +67,10 @@ export function sendMessage(
     parse_mode: "HTML",
     link_preview_options: { is_disabled: options.preview !== true },
     ...(options.keyboard ? { reply_markup: { inline_keyboard: options.keyboard } } : {}),
+    // The buttons that stay under the message field: always there, one tap each.
+    ...(options.replyKeyboard
+      ? { reply_markup: { keyboard: options.replyKeyboard.map((row) => row.map((label) => ({ text: label }))), resize_keyboard: true, is_persistent: true } }
+      : {}),
   });
 }
 

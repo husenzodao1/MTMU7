@@ -71,7 +71,7 @@ export function reportCardModel(
   const date = (iso?: string) => (iso ? iso.slice(0, 10).split("-").reverse().join(".") : "");
   const dateLine =
     kind === "results"
-      ? [report.term?.name, `${date(report.from)} – ${date(report.to)}`].filter(Boolean).join(" · ")
+      ? [report.term?.name, `${date(report.from)} – ${date(report.to)}`].filter(Boolean).join(", ")
       : kind === "week"
         ? `${date(report.from)} – ${date(report.to)}`
         : date(report.to);
@@ -99,7 +99,7 @@ export function reportCardModel(
                     row.late ? `${w.lateShort} ${row.late}` : null,
                   ]
                     .filter(Boolean)
-                    .join(" · ") || "—",
+                    .join(", ") || "—",
                 value: row.average === null ? "—" : Number(row.average).toFixed(1),
                 tone: row.average === null ? "plain" : markTone(Number(row.average), MARK_SCALE),
                 shape: "mark",
@@ -124,7 +124,7 @@ export function reportCardModel(
               kind: "timetable",
               rows: rows.slice(0, MOST_ROWS).map((row) => ({
                 title: pickRaw(row.subject, locale),
-                detail: [row.teacher, row.room ? `${w.room} ${row.room}` : null].filter(Boolean).join(" · ") || null,
+                detail: [row.teacher, row.room ? `${w.room} ${row.room}` : null].filter(Boolean).join(", ") || null,
                 value: String(row.period),
                 tone: "plain",
                 shape: "mark",
@@ -148,7 +148,7 @@ export function reportCardModel(
         detail:
           [kind === "week" ? dayMonth(g.date) : null, pickRaw(g.work, locale) || null, g.final ? w.final : null]
             .filter(Boolean)
-            .join(" · ") || null,
+            .join(", ") || null,
         value: markText(g.score, g.max),
         tone: markTone(g.score, g.max),
         shape: "mark",
@@ -163,7 +163,7 @@ export function reportCardModel(
       rows: report.attendance.slice(0, MOST_ROWS).map((a) => ({
         title: pickRaw(a.subject, locale) || w.attendance,
         detail:
-          [kind === "week" ? dayMonth(a.date) : null, a.period ? `${w.lesson} ${a.period}` : null].filter(Boolean).join(" · ") || null,
+          [kind === "week" ? dayMonth(a.date) : null, a.period ? `${w.lesson} ${a.period}` : null].filter(Boolean).join(", ") || null,
         value: capitalise(statusWord(a.status, locale)),
         tone: statusTone(a.status),
         shape: "pill",

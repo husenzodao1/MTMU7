@@ -87,7 +87,8 @@
       "substitution": "Замена",
       "now": "Сейчас",
       "next": "Следующий",
-      "shift": "{shift}-я смена"
+      "shift": "{shift}-я смена",
+      "classLabel": "{name} класс"
     },
     "schedule": {
       "title": "Расписание",

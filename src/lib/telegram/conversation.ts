@@ -12,7 +12,9 @@ import {
   firstGreeting,
   languageMenu,
   linked,
+  keyboardChoice,
   linkedParent,
+  mainKeyboard,
   menu,
   reportCaption,
   reportMessage,
@@ -105,6 +107,11 @@ async function sendFirstGreeting(chat: number, locale: Loc, hasChildren: boolean
 async function showMenu(chat: number, state: db.ChatState): Promise<void> {
   const card = menu(state.locale, state.children);
   await sendMessage(chat, card.text, { keyboard: card.keyboard });
+  // The keyboard under the message field, for a parent who follows a child.
+  if (state.children.length > 0) {
+    const locale = asLocale(state.locale);
+    await sendMessage(chat, words(locale).keyboardHint, { replyKeyboard: mainKeyboard(locale) });
+  }
 }
 
 async function handleText(chat: number, user: number, text: string, languageCode?: string): Promise<void> {
@@ -122,6 +129,18 @@ async function handleText(chat: number, user: number, text: string, languageCode
   }
 
   if (!(await gate(chat))) return;
+
+  // A tap on the keyboard under the message field.
+  const choice = keyboardChoice(locale, trimmed);
+  if (choice && state.children.length > 0) {
+    if (choice === "menu" || state.children.length > 1) {
+      if (choice === "menu") await showMenu(chat, state);
+      else await sendMessage(chat, w.menuTitle, { keyboard: state.children.map((child) => [{ text: child.name, callback_data: `r:${child.id}:${choice}` }]) });
+      return;
+    }
+    await sendReport(chat, locale, state.children[0]!.id, choice);
+    return;
+  }
 
   switch (trimmed) {
     case "/menu":
@@ -323,6 +342,18 @@ async function handleCallback(
   }
 
   await answerCallback(id);
+}
+
+/** One report as a new message: a picture, or the words when it cannot be drawn. */
+async function sendReport(chat: number, locale: Loc, childId: string, kind: "day" | "week" | "results" | "timetable"): Promise<void> {
+  try {
+    const body = await db.report(chat, childId, kind);
+    const picture = await renderReportCard(locale, body, kind);
+    if (picture) await sendPhotoFile(chat, picture, reportCaption(locale, body, kind), { keyboard: backKeyboard(locale, childId) });
+    else await sendMessage(chat, reportMessage(locale, body, kind), { keyboard: backKeyboard(locale, childId) });
+  } catch {
+    await sendMessage(chat, words(locale).unknown);
+  }
 }
 
 /** Returns nothing: Telegram only needs a 200, and a retry would double-send. */

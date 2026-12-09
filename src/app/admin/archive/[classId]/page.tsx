@@ -61,7 +61,7 @@ export default async function ArchiveClassPage({ params }: { params: Promise<{ c
   const subjects = (journals ?? [])
     .map((cs) => ({
       id: cs.id,
-      subject: [pickName(cs.subjects as unknown as { name_tg: string; name_ru: string | null; name_en: string | null }, locale), cs.group_label].filter(Boolean).join(" · "),
+      subject: [pickName(cs.subjects as unknown as { name_tg: string; name_ru: string | null; name_en: string | null }, locale), cs.group_label].filter(Boolean).join(", "),
       teacher: cs.staff ? fullName(cs.staff as unknown as Person) : null,
     }))
     .sort((a, b) => a.subject.localeCompare(b.subject, locale));
@@ -71,7 +71,7 @@ export default async function ArchiveClassPage({ params }: { params: Promise<{ c
       <PageHeader
         breadcrumb={<AdminBreadcrumb items={[{ label: t("title"), href: `/admin/archive?year=${klass.academic_year_id}` }, { label: klass.name }]} />}
         title={klass.name}
-        description={[year?.name, homeroom, t("pupilsCount", { count: pupils.length })].filter(Boolean).join(" · ")}
+        description={[year?.name, homeroom, t("pupilsCount", { count: pupils.length })].filter(Boolean).join(", ")}
         actions={
           hasModule(access, "grades") && pupils.length > 0 ? (
             <a href={`/report-cards?class=${klass.id}`} download data-instant="off" className={buttonClasses("secondary")}>

@@ -141,8 +141,8 @@ export default async function AdminTimetablePage({ searchParams }: { searchParam
                   <li key={room.id} className="flex items-center justify-between gap-3 px-5 py-2.5">
                     <span>
                       <span className="font-medium">{room.name}</span>
-                      {room.code ? <span className="text-ink-muted"> · {room.code}</span> : null}
-                      <span className="block text-sm text-ink-muted">{t(`roomTypes.${room.room_type as "classroom"}`)}{room.capacity ? ` · ${t("capacityValue", { count: room.capacity })}` : ""}</span>
+                      {room.code ? <span className="text-ink-muted">, {room.code}</span> : null}
+                      <span className="block text-sm text-ink-muted">{t(`roomTypes.${room.room_type as "classroom"}`)}{room.capacity ? `, ${t("capacityValue", { count: room.capacity })}` : ""}</span>
                     </span>
                     <span className="flex items-center gap-2">
                       {!room.is_active ? <Badge>{ts("inactive")}</Badge> : null}
@@ -184,7 +184,7 @@ export default async function AdminTimetablePage({ searchParams }: { searchParam
     const entryLabel = (e: NonNullable<typeof entries>[number]) => {
       const subject = (e.class_subjects as { subjects: Named | null } | null)?.subjects;
       const teacher = e.staff as unknown as Person | null;
-      return `${(e.classes as unknown as { name: string }).name} · ${t("periodShort", { period: e.period_number })} · ${subject ? pickName(subject, locale) : ""}${teacher ? ` · ${fullName(teacher)}` : ""}`;
+      return `${(e.classes as unknown as { name: string }).name}, ${t("periodShort", { period: e.period_number })}, ${subject ? pickName(subject, locale) : ""}${teacher ? `, ${fullName(teacher)}` : ""}`;
     };
     return (
       <>
@@ -325,7 +325,7 @@ export default async function AdminTimetablePage({ searchParams }: { searchParam
                           <td key={day} className="px-2 py-1.5 align-top">
                             <div className="rounded-md border border-line bg-surface-muted/40 px-2 py-1.5">
                               <p className="font-medium leading-tight">{label}</p>
-                              <p className="text-xs text-ink-muted">{[teacher ? `${teacher.last_name} ${teacher.first_name.slice(0, 1)}.` : null, (entry.rooms as { name: string } | null)?.name].filter(Boolean).join(" · ")}</p>
+                              <p className="text-xs text-ink-muted">{[teacher ? `${teacher.last_name} ${teacher.first_name.slice(0, 1)}.` : null, (entry.rooms as { name: string } | null)?.name].filter(Boolean).join(", ")}</p>
                               <ConfirmAction
                                 action={deleteTimetableEntryAction}
                                 fields={{ id: entry.id }}
@@ -357,7 +357,7 @@ export default async function AdminTimetablePage({ searchParams }: { searchParam
                 <SelectField name="teacherId" label={t("teacher")} placeholder={t("noTeacher")} options={staffOptions} />
                 <div className="grid gap-3 sm:grid-cols-2">
                   <SelectField name="dayOfWeek" label={t("day")} options={[1, 2, 3, 4, 5, 6].map((d) => ({ value: String(d), label: tc(`weekdays.${d}`) }))} />
-                  <SelectField name="periodNumber" label={t("period")} options={(shiftBells.length ? shiftBells : Array.from({ length: 5 }, (_, i) => ({ period_number: i + 1, start_time: "", end_time: "" }))).map((b) => ({ value: String(b.period_number), label: b.start_time ? `${b.period_number} · ${b.start_time.slice(0, 5)}` : String(b.period_number) }))} />
+                  <SelectField name="periodNumber" label={t("period")} options={(shiftBells.length ? shiftBells : Array.from({ length: 5 }, (_, i) => ({ period_number: i + 1, start_time: "", end_time: "" }))).map((b) => ({ value: String(b.period_number), label: b.start_time ? `${b.period_number}, ${b.start_time.slice(0, 5)}` : String(b.period_number) }))} />
                 </div>
                 <SelectField name="roomId" label={t("room")} placeholder={t("classRoom")} options={roomOptions} />
                 <SubmitButton>{t("saveEntry")}</SubmitButton>

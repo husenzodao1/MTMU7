@@ -144,8 +144,8 @@ function AccountRowItem({
         </Link>
         <p className="truncate text-xs text-ink-muted">
           <span className="font-mono tracking-wide">{row.public_id}</span>
-          {detail ? <span> · {detail}</span> : null}
-          {row.phone ? <span className="hidden sm:inline"> · {row.phone}</span> : null}
+          {detail ? <span>, {detail}</span> : null}
+          {row.phone ? <span className="hidden sm:inline">, {row.phone}</span> : null}
         </p>
       </div>
       <div className="hidden shrink-0 flex-wrap items-center justify-end gap-1.5 sm:flex">

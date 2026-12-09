@@ -96,6 +96,8 @@ const WORDS = {
     week: "Ҳафта",
     schedule: "Ҷадвал",
     addChild: "Фарзанди дигар",
+    children: "Фарзандон",
+    keyboardHint: "Ҳисоботҳо бо тугмаҳои поён: Имрӯз, Ҳафта, Натиҷаҳо, Ҷадвал.",
     language: "Забон",
     back: "Бозгашт",
     grades: "Баҳоҳо",
@@ -175,6 +177,8 @@ const WORDS = {
     week: "Неделя",
     schedule: "Расписание",
     addChild: "Ещё ребёнок",
+    children: "Дети",
+    keyboardHint: "Отчёты — кнопками внизу: Сегодня, Неделя, Итоги, Расписание.",
     language: "Язык",
     back: "Назад",
     grades: "Оценки",
@@ -254,6 +258,8 @@ const WORDS = {
     week: "Week",
     schedule: "Timetable",
     addChild: "Another child",
+    children: "Children",
+    keyboardHint: "Reports are on the buttons below: Today, Week, Results, Timetable.",
     language: "Language",
     back: "Back",
     grades: "Marks",
@@ -403,7 +409,7 @@ export interface Child {
 }
 
 function childLine(child: Child): string {
-  const cls = child.class ? ` · ${escapeHtml(child.class)}` : "";
+  const cls = child.class ? `, ${escapeHtml(child.class)}` : "";
   return `👦 <b>${escapeHtml(child.name)}</b>${cls}`;
 }
 
@@ -461,7 +467,7 @@ export function stillNotSubscribed(locale: Loc, channel: string): { text: string
 export function startLanguage(): { text: string; keyboard: InlineKeyboard } {
   return {
     text: [
-      "🏫 <b>Салом! · Здравствуйте! · Hello!</b>",
+      "🏫 <b>Салом!, Здравствуйте!, Hello!</b>",
       "",
       `🌐 ${WORDS.tg.chooseLanguageFirst}`,
       `🌐 ${WORDS.ru.chooseLanguageFirst}`,
@@ -531,6 +537,32 @@ export function askForCode(locale: Loc): string {
   return [`🔐 ${w.askCode}`, w.askCodeHow].join("\n");
 }
 
+/**
+ * The keyboard that stays under the message field once a child is followed:
+ * the four reports and the list of children, one tap each.
+ */
+export function mainKeyboard(locale: Loc): string[][] {
+  const w = words(locale);
+  return [
+    [w.today, w.week],
+    [w.results, w.schedule],
+    [w.children],
+  ];
+}
+
+/** Which report a tap on the main keyboard asks for, or "menu" for the children. */
+export function keyboardChoice(locale: Loc, text: string): "day" | "week" | "results" | "timetable" | "menu" | null {
+  const w = words(locale);
+  const map: Record<string, "day" | "week" | "results" | "timetable" | "menu"> = {
+    [w.today]: "day",
+    [w.week]: "week",
+    [w.results]: "results",
+    [w.schedule]: "timetable",
+    [w.children]: "menu",
+  };
+  return map[text] ?? null;
+}
+
 export function linked(locale: Loc, child: Child): string {
   const w = words(locale);
   return [`🎉 <b>${w.linked}</b>`, "", childLine(child), "", w.linkedBody].join("\n");
@@ -576,7 +608,7 @@ export function menu(locale: Loc, children: Array<{ id: string } & Child>): {
   // One button to a row: a row's buttons share its width, and a whole row is
   // the size a thumb finds without looking.
   const keyboard: InlineKeyboard = children.map((child) => [
-    { text: `👤 ${child.name}${child.class ? ` · ${child.class}` : ""}`, callback_data: `c:${child.id}`, style: "primary" },
+    { text: `👤 ${child.name}${child.class ? `, ${child.class}` : ""}`, callback_data: `c:${child.id}`, style: "primary" },
   ]);
   keyboard.push([{ text: `➕ ${w.addChild}`, callback_data: "add", style: "success" }]);
   keyboard.push([{ text: `🌐 ${w.language}`, callback_data: "lang" }]);
@@ -633,7 +665,7 @@ export function gradeMessage(
     "",
     childLine(child),
     `📚 ${pick(grade.subject, locale)}`,
-    `🗓 ${day(grade.date)} · ${pick(grade.work, locale)}${grade.final ? ` (${w.final})` : ""}`,
+    `🗓 ${day(grade.date)}, ${pick(grade.work, locale)}${grade.final ? ` (${w.final})` : ""}`,
     "",
     `${markDot(grade.score, grade.max)} <b>${number(grade.score)}</b> / ${number(grade.max)}`,
   ];
@@ -655,7 +687,7 @@ export function absenceMessage(
 ): string {
   const w = words(locale);
   const subject = pick(absence.subject, locale);
-  const where = [subject, absence.period ? `${w.lesson} ${absence.period}` : null].filter(Boolean).join(" · ");
+  const where = [subject, absence.period ? `${w.lesson} ${absence.period}` : null].filter(Boolean).join(", ");
   return (
     [
       `${statusDot(absence.status)} <b>${w.attendance}</b>`,
@@ -713,10 +745,10 @@ export function reportMessage(
     kind === "timetable"
       ? `🕘 <b>${w.timetable}</b>`
       : kind === "results"
-        ? `📈 <b>${w.resultsTitle}</b>${report.term?.name ? ` · ${escapeHtml(report.term.name)}` : ""} · ${day(report.from)} – ${day(report.to)}`
+        ? `📈 <b>${w.resultsTitle}</b>${report.term?.name ? `, ${escapeHtml(report.term.name)}` : ""}, ${day(report.from)} – ${day(report.to)}`
         : kind === "week"
-          ? `📅 <b>${w.week}</b> · ${day(report.from)} – ${day(report.to)}`
-          : `🌆 <b>${w.dayReport}</b> · ${day(report.to)}`;
+          ? `📅 <b>${w.week}</b>, ${day(report.from)} – ${day(report.to)}`
+          : `🌆 <b>${w.dayReport}</b>, ${day(report.to)}`;
 
   const lines: string[] = [heading, "", childLine(report.child)];
 
@@ -789,7 +821,7 @@ export function reportMessage(
   if (report.attendance.length > 0) {
     const shown = report.attendance.slice(0, MOST_ABSENCES);
     const where = (a: Report["attendance"][number]) =>
-      [pickRaw(a.subject, locale), a.period ? `${a.period}` : null].filter(Boolean).join(" · ") || "—";
+      [pickRaw(a.subject, locale), a.period ? `${a.period}` : null].filter(Boolean).join(", ") || "—";
     lines.push("", `🚩 <b>${w.attendance}</b>`);
     lines.push(
       kind === "week"
@@ -841,10 +873,10 @@ export function reportCaption(
     kind === "timetable"
       ? `🕘 <b>${w.timetable}</b>`
       : kind === "results"
-        ? `📈 <b>${w.resultsTitle}</b>${report.term?.name ? ` · ${escapeHtml(report.term.name)}` : ""} · ${day(report.from)} – ${day(report.to)}`
+        ? `📈 <b>${w.resultsTitle}</b>${report.term?.name ? `, ${escapeHtml(report.term.name)}` : ""}, ${day(report.from)} – ${day(report.to)}`
         : kind === "week"
-          ? `📅 <b>${w.week}</b> · ${day(report.from)} – ${day(report.to)}`
-          : `🌆 <b>${w.dayReport}</b> · ${day(report.to)}`;
+          ? `📅 <b>${w.week}</b>, ${day(report.from)} – ${day(report.to)}`
+          : `🌆 <b>${w.dayReport}</b>, ${day(report.to)}`;
   return `${heading}\n${childLine(report.child)}${footer(school)}`;
 }
 

@@ -275,7 +275,7 @@
     "backToPortal": "Back to portal",
     "myClass": "My class",
     "version": "{site}",
-    "versionInApp": "app {app} · site {site}",
+    "versionInApp": "app {app}, site {site}",
     "about": "About the app",
     "socials": "Find us on",
     "aboutTitle": "Istaravshan School Portal",

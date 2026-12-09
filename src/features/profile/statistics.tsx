@@ -46,7 +46,7 @@ function Chart({ series, locale, label }: { series: Stats["series"]; locale: Loc
               rx={0.8}
               fill="var(--color-brand-solid)"
             >
-              <title>{`${formatShortDate(point.at, locale)} · ${formatNumber(point.percent, locale)}%`}</title>
+              <title>{`${formatShortDate(point.at, locale)}, ${formatNumber(point.percent, locale)}%`}</title>
             </rect>
           );
         })}
@@ -133,7 +133,7 @@ export async function StudentStatistics({ userId, period = "term" }: { userId: s
             <p className="text-sm font-medium text-ink">{t("rating")}</p>
             <p className="text-sm text-ink-secondary tabular">
               {stats.overall.percent === null ? "—" : `${formatNumber(stats.overall.percent, locale)}%`}
-              <span className="mx-1.5 text-line-strong" aria-hidden>·</span>
+              <span className="mx-1 text-ink-muted" aria-hidden>,</span>
               {t("points", {
                 points: formatNumber(stats.overall.points, locale),
                 max: formatNumber(stats.overall.maxPoints, locale),
@@ -152,7 +152,7 @@ export async function StudentStatistics({ userId, period = "term" }: { userId: s
                 </span>
                 <span className="shrink-0 text-ink-secondary tabular">
                   {subject.percent === null ? "—" : `${formatNumber(subject.percent, locale)}%`}
-                  <span className="mx-1.5 text-line-strong" aria-hidden>·</span>
+                  <span className="mx-1 text-ink-muted" aria-hidden>,</span>
                   {formatNumber(subject.points, locale)}
                 </span>
               </li>
