@@ -3,9 +3,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { cookies, headers } from "next/headers";
 import { preconnect } from "react-dom";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
-import { Bad_Script, JetBrains_Mono, Noto_Sans, Noto_Serif, Unbounded } from "next/font/google";
-import { Intro } from "@/features/intro/intro";
-import { INTRO_SCRIPT, isRobot } from "@/features/intro/intro-script";
+import { Noto_Sans } from "next/font/google";
+import { APP_START_SCRIPT } from "@/features/native/start-script";
 import { withoutOffice } from "@/messages";
 import { OfflineCover } from "@/features/native/offline-cover";
 import { NativeApp } from "@/features/native/native-app";
@@ -18,66 +17,16 @@ import { asTextSize, DARK_BARS, DEFAULT_TEXT_SIZE, LIGHT_BARS, PREFS_SCRIPT, TEX
 import { DEFAULT_THEME, isTheme, THEME_COOKIE, themeIsDark } from "@/lib/theme";
 import "@/styles/globals.css";
 
+/**
+ * The one typeface of the portal, as on an official site: Noto Sans carries
+ * the whole Tajik alphabet (ғ ҷ қ ӣ ӯ ҳ), Russian and English, so no word
+ * ever changes font half-way. Headings differ from text by weight and size,
+ * not by another face.
+ */
 const notoSans = Noto_Sans({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
   display: "swap",
   variable: "--font-noto-sans",
-});
-
-/**
- * For the few lines that are meant to be looked at rather than read through:
- * the front page's title, page titles, the dashboard's greeting, the opening,
- * the school's name in the footer. Noto Serif carries the whole Tajik alphabet — ғ ҷ қ ӣ ӯ ҳ — which
- * most display faces do not, so the letters that make the language its own do
- * not fall back to a different font mid-word.
- */
-const notoSerif = Noto_Serif({
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-  // Twelve files (three weights, four alphabets) for a few headings: not
-  // asked for ahead of the page's own scripts on every load. The browser
-  // fetches the ones a heading uses as it draws, and keeps them after.
-  preload: false,
-  variable: "--font-noto-serif",
-});
-
-/**
- * The greeting's face: a light, slanted hand, thin as a pen line — the
- * dashboard's "Субҳ ба хайр", the welcome's "Салом" and the first opening's
- * "Хуш омадед". Bad Script is one of the few hands that carries ғ ҷ қ ӣ ӯ ҳ,
- * so a greeting or a name never changes font half-way through a word. Not
- * preloaded: the browser fetches the few glyphs it needs when a greeting draws.
- */
-const greeting = Bad_Script({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: "400",
-  display: "swap",
-  preload: false,
-  variable: "--font-greeting",
-});
-
-/**
- * The school's short name in the portal's header, "МТМУ №7": a small, wide,
- * geometric face whose figures stand on the line with the capitals (the
- * unicase set the number below them).
- */
-const mark = Unbounded({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["500", "600"],
-  display: "swap",
-  // Fetched as the header draws, not raced against the page's scripts.
-  preload: false,
-  variable: "--font-mark",
-});
-
-/** The typewriter face of the "about the app" table. Loaded only when it opens. */
-const mono = JetBrains_Mono({
-  subsets: ["latin", "cyrillic", "cyrillic-ext"],
-  weight: ["400", "600"],
-  display: "swap",
-  preload: false,
-  variable: "--font-mono-ui",
 });
 
 /** The canvas by day and by night: the browser's and the phone's bars take it, so they belong to the page. */
@@ -154,17 +103,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = isTheme(cookieTheme) ? cookieTheme : DEFAULT_THEME;
   // And the size of the type, one of ten steps (settings; lib/display-prefs.ts).
   const textSize = asTextSize((await cookies()).get(TEXT_SIZE_COOKIE)?.value);
-  // The first page opens with the book and a greeting (src/features/intro/):
-  // every time the app is opened and once per visit to the site, never for
-  // robots — and not on the first page after signing in, which has the
-  // book's welcome of its own. The page itself decides, as it arrives
-  // (INTRO_SCRIPT): drawn here on every page, so the page never gains the
-  // opening anew when its data is fetched again (a pull, a saved form) and
-  // plays it then.
   const requestHeaders = await headers();
   const userAgent = requestHeaders.get("user-agent");
   const inApp = isAppRequest(userAgent, (await cookies()).get(APP_COOKIE)?.value);
-  const opening = inApp || !isRobot(userAgent);
   // The database's address is greeted while the page is still arriving, so
   // the first live update, photo or chat message does not wait for the
   // handshake — on a slow line that is the better part of a second.
@@ -173,9 +114,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html
       lang={locale}
-      // "system" writes nothing at all, which is what leaves the media query
-      // in charge.
-      data-theme={theme === "system" ? undefined : theme}
+      data-theme={theme}
       data-text-size={textSize === DEFAULT_TEXT_SIZE ? undefined : textSize}
       // Inside the phone app: taps are answered as in an app (globals.css).
       data-app={inApp ? "" : undefined}
@@ -187,7 +126,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       data-build={BUILD}
       // APP_MARK_SCRIPT may add data-app before React sees the page.
       suppressHydrationWarning
-      className={`${notoSans.variable} ${notoSerif.variable} ${greeting.variable} ${mark.variable} ${mono.variable}`}
+      className={notoSans.variable}
     >
       <body className="min-h-dvh">
         {/* An app the User-Agent does not name — a build from before it was
@@ -196,13 +135,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script nonce={requestHeaders.get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: APP_MARK_SCRIPT }} />
         {/* The theme and type size as they are now, over a page drawn before they changed (display-prefs.ts). */}
         <script nonce={requestHeaders.get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: PREFS_SCRIPT }} />
-        {opening ? (
-          <>
-            <Intro words={t("welcome.opening")} />
-            {/* The per-request nonce the CSP allows (src/proxy.ts). */}
-            <script nonce={requestHeaders.get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
-          </>
-        ) : null}
+        {/* The phone app's splash goes the moment the page is there (start-script.ts). */}
+        {inApp ? <script nonce={requestHeaders.get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: APP_START_SCRIPT }} /> : null}
         <a href="#main" className="skip-link">
           {t("skipToContent")}
         </a>

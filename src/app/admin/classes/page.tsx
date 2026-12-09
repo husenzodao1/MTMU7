@@ -100,7 +100,7 @@ export default async function AdminClassesPage() {
         <div className="space-y-6">
           {grades.map((grade) => (
             <section key={grade} aria-labelledby={`grade-${grade}`}>
-              <h2 id={`grade-${grade}`} className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-muted">
+              <h2 id={`grade-${grade}`} className="mb-2 text-sm font-semibold text-ink-muted">
                 {t("gradeHeading", { grade })}
               </h2>
               <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">

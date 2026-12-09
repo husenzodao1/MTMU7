@@ -123,7 +123,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
                 <table className="w-full text-sm">
                   <caption className="sr-only">{t(`kinds.${report}.name`)}</caption>
                   <thead>
-                    <tr className="border-b border-line bg-surface-muted/60 text-xs uppercase tracking-wide text-ink-muted">
+                    <tr className="border-b border-line bg-surface-muted/60 text-xs text-ink-muted">
                       {result.columns.map((c) => (
                         <th key={c.key} scope="col" className={cn("px-3 py-2", c.kind === "number" || c.kind === "percent" ? "text-end" : "text-start")}>{t(`columns.${c.label}`)}</th>
                       ))}

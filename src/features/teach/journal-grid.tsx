@@ -185,7 +185,7 @@ export function JournalGrid({
           <th
             scope="col"
             className={cn(
-              "sticky left-0 z-20 min-w-[8.5rem] border-b border-e border-line bg-surface-muted px-2 py-2 text-start align-bottom text-xs font-semibold uppercase tracking-wide text-ink-muted sm:min-w-56 sm:px-3",
+              "sticky left-0 z-20 min-w-[8.5rem] border-b border-e border-line bg-surface-muted px-2 py-2 text-start align-bottom text-xs font-semibold text-ink-muted sm:min-w-56 sm:px-3",
               full && "top-0 z-30"
             )}
           >
@@ -246,7 +246,7 @@ export function JournalGrid({
           <th
             scope="col"
             className={cn(
-              "border-b border-line px-3 py-2 text-end align-bottom text-xs font-semibold uppercase tracking-wide text-ink-muted",
+              "border-b border-line px-3 py-2 text-end align-bottom text-xs font-semibold text-ink-muted",
               full && "sticky top-0 z-10 bg-surface"
             )}
           >

@@ -44,7 +44,7 @@ export async function TeacherLessons({
         return (
           <li key={lesson.timetable_entry_id} className="py-2.5">
             {shiftStarts ? (
-              <p className="mb-2 text-xs font-semibold tracking-wide text-ink-muted uppercase">{tl("shift", { shift: lesson.shift })}</p>
+              <p className="mb-2 text-xs font-semibold text-ink-muted ">{tl("shift", { shift: lesson.shift })}</p>
             ) : null}
             <div
               className={cn(

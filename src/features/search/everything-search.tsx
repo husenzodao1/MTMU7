@@ -26,8 +26,6 @@ import { WhatsAppAskButton } from "@/features/people/contact-ask";
 import { searchEverythingAction, type EverythingKind, type EverythingSection } from "@/features/search/actions";
 import { fold } from "@/lib/search/fold";
 
-/** However quick the answer, the note stays this long: long enough to be read, short enough not to wait on. */
-const SWEEP_MS = 1000;
 /** A pause in typing this long sends the search; Enter sends it at once. */
 const TYPING_MS = 450;
 
@@ -123,7 +121,7 @@ function EverythingOverlay({ onClose }: { onClose: () => void }) {
   const [sections, setSections] = useState<EverythingSection[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [pending, startTransition] = useTransition();
-  const { searching, start, round } = useSearchSweep(pending, SWEEP_MS);
+  const { searching, start, round } = useSearchSweep(pending);
   const asked = useRef(0);
 
   const run = useCallback(

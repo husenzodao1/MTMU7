@@ -11,7 +11,6 @@ import { SetupGuide } from "@/features/admin/setup-guide";
 import { TeacherLessons } from "@/features/teach/teacher-lessons";
 import { GreetingCard } from "@/features/dashboard/greeting-card";
 import { EverythingSearch } from "@/features/search/everything-search";
-import { getIstaravshanWeather } from "@/features/dashboard/weather";
 import { Showcase, type ShowcaseCard } from "@/features/dashboard/showcase";
 import { getLatestNews, getUpcomingEvents, getVisibleAnnouncements, publicMediaUrl } from "@/features/content/queries";
 import { splitLeadImage } from "@/components/ui/misc";
@@ -139,14 +138,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         timeZone={access.school?.timezone}
         initialPart={dayPart(access.school?.timezone)}
         dateLine={`${tc(`weekdays.${weekday}`)}, ${formatDate(today, locale)}`}
-        // Not awaited: the card is drawn at once and the weather joins it.
-        weather={getIstaravshanWeather()}
         actions={
           actions.length > 0
             ? actions.map((action, index) => (
-                <Link key={action.href} href={action.href} className={index === 0 ? "greeting-action" : "greeting-action-quiet"}>
+                <Link key={action.href} href={action.href} className={buttonClasses(index === 0 ? "primary" : "secondary", "md")}>
                   {t(`primary.${action.label}`)}
-                  {index === 0 ? <ArrowRight className="size-4" aria-hidden /> : null}
                 </Link>
               ))
             : null

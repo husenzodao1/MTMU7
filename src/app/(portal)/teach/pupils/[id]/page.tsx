@@ -64,7 +64,7 @@ export default async function PupilCardPage({ params }: { params: Promise<{ id: 
               <ul className="grid gap-3 sm:grid-cols-2">
                 {list.map((p) => (
                   <li key={p.guardian_id} className="rounded-xl border border-line p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{ta(`relationships.${p.relationship ?? "guardian"}`)}</p>
+                    <p className="text-xs font-semibold text-ink-muted">{ta(`relationships.${p.relationship ?? "guardian"}`)}</p>
                     <p className="mt-0.5 text-base font-semibold text-ink">{[p.last_name, p.first_name, p.middle_name].filter(Boolean).join(" ")}</p>
                     {p.workplace ? <p className="text-sm text-ink-secondary">{p.workplace}</p> : null}
                     <div className="mt-2 space-y-1 text-sm">

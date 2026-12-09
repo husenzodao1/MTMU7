@@ -60,7 +60,7 @@ export function DataTable<T>({
                 <th
                   key={column.key}
                   scope="col"
-                  className={cn("px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-ink-muted", alignClass(column.align), column.headerClassName)}
+                  className={cn("px-4 py-2.5 text-xs font-semibold text-ink-muted", alignClass(column.align), column.headerClassName)}
                 >
                   {column.header}
                 </th>

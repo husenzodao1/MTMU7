@@ -29,7 +29,7 @@ export default async function DevelopmentPreviewPage() {
           {preview("notice")}
         </div>
         <header className="mt-8 border-b border-line pb-6">
-          <p className="text-sm font-semibold uppercase tracking-wide text-brand-text">{nav("dashboard")}</p>
+          <p className="text-sm font-semibold text-brand-text">{nav("dashboard")}</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t("greeting", { name: "Demo user" })}</h1>
           <p className="mt-2 max-w-2xl text-base text-ink-secondary">{t("welcome")}</p>
         </header>

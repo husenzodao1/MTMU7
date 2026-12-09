@@ -6,7 +6,6 @@ import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Bell, CircleAlert, Search, Settings, ShieldCheck, ArrowLeftRight } from "lucide-react";
-import { BarIcon } from "@/components/shell/bar-icons";
 import { useFreshOnOpen } from "@/components/shell/fresh-on-open";
 import { useInstantNavigation } from "@/components/shell/instant-nav";
 import { PageInstaller } from "@/components/shell/page-installer";
@@ -101,7 +100,7 @@ function SchoolMark({ school, subtitle }: { school: ShellSchool; subtitle: strin
       <img src={EMBLEM} alt="" aria-hidden width={36} height={36} className="size-9 shrink-0 object-contain" />
       <div className="min-w-0">
         <p className="shell-mark truncate">{school.name}</p>
-        <p className="mt-0.5 truncate text-[0.5625rem] font-semibold uppercase tracking-[0.18em] text-ink-muted">{subtitle}</p>
+        <p className="mt-0.5 truncate text-[0.5625rem] font-semibold text-ink-muted">{subtitle}</p>
       </div>
     </div>
   );
@@ -169,7 +168,7 @@ function MenuFoot({ socials }: { socials: ShellSocial[] }) {
               <DialogPrimitive.Title className="mt-3 text-sm font-semibold text-ink">{t("aboutTitle")}</DialogPrimitive.Title>
               <DialogPrimitive.Description className="mt-1 text-xs text-ink-secondary">{t("aboutBody")}</DialogPrimitive.Description>
               <p className="mt-2 font-mono text-[0.6875rem] text-ink-muted tabular">{t("appVersion", { version })}</p>
-              <p className="mt-4 text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-ink-muted">{t("makers")}</p>
+              <p className="mt-4 text-[0.625rem] font-semibold text-ink-muted">{t("makers")}</p>
               <table className="makers mt-2 w-full text-left">
                 <tbody>
                   {MAKERS.map((maker) => (
@@ -229,7 +228,7 @@ function NavList({ groups, pathname, onNavigate, filter }: { groups: NavGroup[];
     <div className="space-y-5 px-3 py-4">
       {visibleGroups.map((group) => (
         <div key={group.key}>
-          {group.labelKey ? <p className="mb-1.5 px-2.5 text-xs font-medium uppercase tracking-wide text-ink-muted">{t(group.labelKey)}</p> : null}
+          {group.labelKey ? <p className="mb-1.5 px-2.5 text-xs font-medium text-ink-muted">{t(group.labelKey)}</p> : null}
           <ul className="space-y-0.5">
             {group.items.map((item) => {
               const active = isActive(pathname, item.href);
@@ -320,7 +319,7 @@ function BottomBar({ items, pathname, goingTo, unread, rings }: { items: NavItem
               >
                 <span className="flex h-8 w-[3.75rem] items-center justify-center">
                   <span className="relative" data-ring={item.key === "notifications" && rings > 0 ? rings % 2 ? "a" : "b" : undefined}>
-                    <BarIcon name={item.icon} />
+                    <NavIcon name={item.icon} className="size-5" />
                     {item.key === "notifications" ? <CountBadge count={unread} label={t("nav.notificationsUnread", { count: unread })} /> : null}
                   </span>
                 </span>

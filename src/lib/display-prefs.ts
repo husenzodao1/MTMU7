@@ -11,11 +11,11 @@ import { DEFAULT_THEME, THEME_COOKIE, THEMES, themeIsDark, type Theme } from "@/
 
 /** The cookie holding the size of the type, 1 to TEXT_SIZES. */
 export const TEXT_SIZE_COOKIE = "text-size";
-export const TEXT_SIZES = 10;
-/** The size the portal is drawn at by default: the fourth step of ten. */
-export const DEFAULT_TEXT_SIZE = 4;
+export const TEXT_SIZES = 3;
+/** The size the portal is drawn at by default: ordinary, then large, then very large. */
+export const DEFAULT_TEXT_SIZE = 1;
 /** The share of the default size each step draws the type at (globals.css, --text-scale). */
-export const TEXT_SCALES = [0.85, 0.9, 0.95, 1, 1.06, 1.12, 1.18, 1.25, 1.33, 1.42] as const;
+export const TEXT_SCALES = [1, 1.15, 1.3] as const;
 
 export function asTextSize(value: unknown): number {
   const n = Number(value);
@@ -35,8 +35,7 @@ function writeCookie(name: string, value: string) {
 /** The theme on the page in front, now, and on every page from here on. */
 export function applyTheme(theme: Theme) {
   const root = document.documentElement;
-  if (theme === "system") root.removeAttribute("data-theme");
-  else root.setAttribute("data-theme", theme);
+  root.setAttribute("data-theme", theme);
   writeCookie(THEME_COOKIE, theme);
   // The phone's own bars follow.
   const dark = themeIsDark(theme);
@@ -70,7 +69,7 @@ export function applyTextSize(size: number) {
 export const PREFS_SCRIPT = `(function(){try{var d=document.documentElement,c=document.cookie;
 var t=/(?:^|; )THEME_COOKIE=([a-z]+)/.exec(c),th=t?t[1]:'DEFAULT_THEME';
 if(THEMES.indexOf(th)<0)th='DEFAULT_THEME';
-if(th==='system')d.removeAttribute('data-theme');else d.setAttribute('data-theme',th);
+d.setAttribute('data-theme',th);
 var s=/(?:^|; )TEXT_SIZE_COOKIE=(\\d+)/.exec(c),n=s?+s[1]:DEFAULT_TEXT_SIZE;
 if(n>=1&&n<=TEXT_SIZES&&n!==DEFAULT_TEXT_SIZE)d.setAttribute('data-text-size',String(n));else d.removeAttribute('data-text-size');
 }catch(e){}})()`

@@ -1,10 +1,7 @@
-import { headers } from "next/headers";
 import { AppShell } from "@/components/shell/app-shell";
 import { loadShellData, portalShellNav } from "@/components/shell/shell-data";
 import { SiteFooter } from "@/components/site/official-header";
-import { WelcomeTransition } from "@/features/auth/welcome-transition";
 import { getPortalSession } from "@/lib/auth/guards";
-import { isWelcome } from "@/lib/auth/welcome";
 
 export default async function PortalLayout({ children }: { children: React.ReactNode }) {
   const session = await getPortalSession();
@@ -23,11 +20,10 @@ export default async function PortalLayout({ children }: { children: React.React
   }
 
   const access = session.access;
-  const [shell, nav, welcome] = await Promise.all([loadShellData(access), portalShellNav(access), isWelcome()]);
+  const [shell, nav] = await Promise.all([loadShellData(access), portalShellNav(access)]);
 
   return (
     <>
-      {welcome ? <WelcomeTransition firstName={access.firstName} nonce={(await headers()).get("x-nonce") ?? undefined} /> : null}
       <AppShell
         variant="portal"
         school={shell.school}

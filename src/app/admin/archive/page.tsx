@@ -223,7 +223,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
       {header}
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <section aria-labelledby="archive-docs">
-          <h2 id="archive-docs" className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          <h2 id="archive-docs" className="mb-2 text-sm font-semibold text-ink-muted">
             {t("schoolDocuments")}
           </h2>
           {(documents ?? []).length === 0 ? (
@@ -252,7 +252,7 @@ export default async function ArchivePage({ searchParams }: { searchParams: Prom
           )}
         </section>
         <section aria-labelledby="archive-reports">
-          <h2 id="archive-reports" className="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-muted">
+          <h2 id="archive-reports" className="mb-2 text-sm font-semibold text-ink-muted">
             {t("reportCards")}
           </h2>
           {reportClasses.length === 0 ? (

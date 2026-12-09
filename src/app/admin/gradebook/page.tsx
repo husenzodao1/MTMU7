@@ -167,7 +167,7 @@ export default async function AdminGradebookPage({ searchParams }: { searchParam
               {/* One row per grade. On a phone: the tick, the pupil with the class
                   and subject under the name, and the mark; from a tablet up the
                   same as columns under a header row. */}
-              <div aria-hidden className="hidden grid-cols-[1.5rem_minmax(0,1.3fr)_4rem_minmax(0,1fr)_minmax(0,1.2fr)_4.5rem] gap-x-3 border-b border-line bg-surface-muted/60 px-4 py-2 text-xs uppercase tracking-wide text-ink-muted sm:grid sm:px-5">
+              <div aria-hidden className="hidden grid-cols-[1.5rem_minmax(0,1.3fr)_4rem_minmax(0,1fr)_minmax(0,1.2fr)_4.5rem] gap-x-3 border-b border-line bg-surface-muted/60 px-4 py-2 text-xs text-ink-muted sm:grid sm:px-5">
                 <span />
                 <span>{t("student")}</span>
                 <span>{t("class")}</span>

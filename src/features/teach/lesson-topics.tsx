@@ -43,7 +43,7 @@ export function LessonTopics({
         <table className="w-full border-collapse text-sm">
           <caption className="sr-only">{t("topics")}</caption>
           <thead>
-            <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-muted">
+            <tr className="border-b border-line text-xs text-ink-muted">
               <th scope="col" className="w-20 px-2 py-2 text-start">{t("date")}</th>
               <th scope="col" className="px-2 py-2 text-start">{t("topic")}</th>
             </tr>

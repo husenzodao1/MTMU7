@@ -457,7 +457,7 @@ function ParentsList({ parents }: { parents: GuardianLink[] }) {
     <ul className="grid gap-3 sm:grid-cols-2">
       {parents.map((p) => (
         <li key={p.id} className="rounded-xl border border-line bg-surface p-3 text-sm">
-          <p className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{t(`relationships.${p.relationship}`)}</p>
+          <p className="text-xs font-semibold text-ink-muted">{t(`relationships.${p.relationship}`)}</p>
           <p className="mt-0.5 font-semibold text-ink">{[p.last_name, p.first_name, p.middle_name].filter(Boolean).join(" ")}</p>
           <dl className="mt-1.5 space-y-0.5 text-ink-secondary">
             {p.workplace ? <div><dt className="sr-only">{t("parent.workplace")}</dt><dd>{p.workplace}</dd></div> : null}

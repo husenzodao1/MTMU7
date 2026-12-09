@@ -12,16 +12,9 @@ import { cn } from "@/lib/utils/cn";
  * No words for the colours; the name underneath says what it is for.
  */
 const SWATCH: Record<Theme, { page: string; accent: string }> = {
-  system: { page: "linear-gradient(135deg, #f4f5f7 50%, #0e1317 50%)", accent: "#e3a130" },
   day: { page: "#f4f5f7", accent: "#e3a130" },
   night: { page: "#0e1317", accent: "#d9962b" },
-  midnight: { page: "#0a0a0c", accent: "#bd8526" },
-  verdant: { page: "#f4f5f7", accent: "#1f7a3e" },
-  // The three that follow the device show both halves, like "system" does.
-  ocean: { page: "linear-gradient(135deg, #f4f5f7 50%, #0e1317 50%)", accent: "#1f68be" },
-  graphite: { page: "linear-gradient(135deg, #f4f5f7 50%, #0e1317 50%)", accent: "#1f252c" },
-  lavender: { page: "linear-gradient(135deg, #f4f5f7 50%, #0e1317 50%)", accent: "#6545c0" },
-};
+}
 
 /** What <html> says now: set by the server, the page's own script, or a choice made here. */
 function watchRoot(onChange: () => void) {
@@ -49,7 +42,7 @@ export function ThemePicker({ initial, names }: { initial: Theme; names: Record<
     watchRoot,
     (): Theme => {
       const value = document.documentElement.getAttribute("data-theme");
-      return value === null ? "system" : isTheme(value) ? value : initial;
+      return isTheme(value) ? value : initial;
     },
     () => initial
   );
@@ -97,7 +90,7 @@ export function ThemePicker({ initial, names }: { initial: Theme; names: Record<
 }
 
 /**
- * The size of the type everywhere, in ten steps. The row in Settings says the
+ * The size of the type everywhere, in three steps. The row in Settings says the
  * step in use; a press opens a panel in the middle of the screen, drawn in
  * pixels so it stays the same size whatever the step, while the page behind it
  * grows and shrinks. "Done", or a press beside it, puts it away.

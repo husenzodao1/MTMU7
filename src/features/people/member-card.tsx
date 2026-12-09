@@ -171,7 +171,7 @@ export function MemberCardDialog({ seed, onClose }: { seed: MemberCardSeed | nul
                       <Icon className="size-4" aria-hidden />
                     </span>
                     <div className="min-w-0">
-                      <dt className="text-[0.6875rem] font-medium uppercase tracking-wide text-ink-muted">{label}</dt>
+                      <dt className="text-[0.6875rem] font-medium text-ink-muted">{label}</dt>
                       <dd className="text-sm font-medium text-ink">{value}</dd>
                     </div>
                   </div>

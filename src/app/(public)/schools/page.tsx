@@ -34,7 +34,7 @@ export default async function SchoolsPage() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-10 sm:py-16">
       <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand-text">{t("schoolSite")}</p>
+        <p className="text-sm font-semibold text-brand-text">{t("schoolSite")}</p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{t("directoryTitle")}</h1>
         <p className="mt-4 text-base leading-7 text-ink-secondary">{t("directoryDescription")}</p>
       </div>

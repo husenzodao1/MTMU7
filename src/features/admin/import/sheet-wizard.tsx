@@ -162,7 +162,7 @@ export function SheetImportWizard<O extends SheetOutcome>({ kind, instructions, 
               <table className="w-full text-sm">
                 <caption className="sr-only">{t("previewCaption")}</caption>
                 <thead>
-                  <tr className="border-b border-line bg-surface-muted/60 text-xs uppercase tracking-wide text-ink-muted">
+                  <tr className="border-b border-line bg-surface-muted/60 text-xs text-ink-muted">
                     <th scope="col" className="px-3 py-2 text-start">{t("workbook.rowNumber")}</th>
                     <th scope="col" className="px-3 py-2 text-start">{t("result")}</th>
                   </tr>

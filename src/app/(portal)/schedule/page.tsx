@@ -117,7 +117,7 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
       {/* The week's changes first: a lesson taken by somebody else is the one thing that differs from the table below. */}
       {substitutions.length > 0 ? (
         <section aria-labelledby="substitutions" className="mb-4 rounded-xl border border-warning-600/30 bg-warning-50 px-4 py-3">
-          <h2 id="substitutions" className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-warning-700">
+          <h2 id="substitutions" className="flex items-center gap-1.5 text-xs font-semibold text-warning-700">
             <Repeat2 className="size-3.5" aria-hidden />
             {t("substitutions")}
           </h2>

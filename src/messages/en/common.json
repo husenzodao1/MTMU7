@@ -169,10 +169,6 @@
     "hidePassword": "Hide password",
     "themes": {
       "label": "Colour theme",
-      "system": {
-        "name": "System",
-        "hint": "Whatever the device says"
-      },
       "day": {
         "name": "Day",
         "hint": "Light, for daytime"
@@ -180,26 +176,6 @@
       "night": {
         "name": "Night",
         "hint": "Dark, for the evening"
-      },
-      "midnight": {
-        "name": "Midnight",
-        "hint": "Very dark, for late at night"
-      },
-      "verdant": {
-        "name": "Verdant",
-        "hint": "Light, with green"
-      },
-      "ocean": {
-        "name": "Ocean",
-        "hint": "Blue · day and night follow the device"
-      },
-      "graphite": {
-        "name": "Graphite",
-        "hint": "Minimal · day and night follow the device"
-      },
-      "lavender": {
-        "name": "Lavender",
-        "hint": "Violet · day and night follow the device"
       }
     },
     "permissions": {

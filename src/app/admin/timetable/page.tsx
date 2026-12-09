@@ -87,7 +87,7 @@ export default async function AdminTimetablePage({ searchParams }: { searchParam
                 <table className="w-full text-sm">
                   <caption className="sr-only">{t("shift", { shift })}</caption>
                   <thead>
-                    <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-muted">
+                    <tr className="border-b border-line text-xs text-ink-muted">
                       <th scope="col" className="px-5 py-2 text-start">{t("period")}</th>
                       <th scope="col" className="px-5 py-2 text-start">{t("time")}</th>
                     </tr>
@@ -301,7 +301,7 @@ export default async function AdminTimetablePage({ searchParams }: { searchParam
               <table className="w-full min-w-[60rem] table-fixed border-collapse text-sm">
                 <caption className="sr-only">{t("gridTitle", { name: klass?.name ?? "" })}</caption>
                 <thead>
-                  <tr className="border-b border-line bg-surface-muted/60 text-xs uppercase tracking-wide text-ink-muted">
+                  <tr className="border-b border-line bg-surface-muted/60 text-xs text-ink-muted">
                     <th scope="col" className="sticky left-0 z-10 w-16 bg-surface-muted px-3 py-2 text-start">{t("period")}</th>
                     {[1, 2, 3, 4, 5, 6].map((d) => (
                       <th key={d} scope="col" className="px-3 py-2 text-start">{tc(`weekdaysShort.${d}`)}</th>

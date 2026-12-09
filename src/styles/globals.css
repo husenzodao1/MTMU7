@@ -19,7 +19,7 @@
 @theme {
   --font-sans: var(--font-noto-sans), "Noto Sans", "Segoe UI", Roboto, Arial, sans-serif;
   /* Titles and the greeting: a quiet serif with every Tajik letter. */
-  --font-display: var(--font-noto-serif), "Noto Serif", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-sans);
 
   --color-canvas: #f4f2ec;
   --color-surface: #ffffff;
@@ -139,6 +139,13 @@
  * it, so the palette cannot drift between them.
  */
 :root {
+  /* One typeface everywhere (layout.tsx): the names the styles still use all mean it. */
+  --font-greeting: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --font-hand: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --font-mark: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --font-mono-ui: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --font-code: var(--font-noto-sans), "Noto Sans", sans-serif;
+  --font-noto-serif: var(--font-noto-sans);
   --dk-canvas: #0a0e17;
   --dk-surface: #111723;
   --dk-surface-muted: #161d2b;
@@ -182,10 +189,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]),
-  :root[data-theme="ocean"],
-  :root[data-theme="graphite"],
-  :root[data-theme="lavender"] {
+  :root:not([data-theme]) {
     --color-canvas: var(--dk-canvas);
     --color-surface: var(--dk-surface);
     --color-surface-muted: var(--dk-surface-muted);
@@ -272,206 +276,6 @@
   --shadow-overlay: var(--dk-shadow-overlay);
 }
 
-/*
- * Midnight: the night theme with the contrast taken down and the blue taken
- * out. For reading marks at eleven at night on a phone in a dark room, where
- * the night theme's near-white on near-black is a torch. Everything else is
- * inherited from night, so only what differs is written.
- */
-:root[data-theme="midnight"] {
-  --color-canvas: #0a0a0c;
-  --color-surface: #131316;
-  --color-surface-muted: #1a1a1e;
-  --color-surface-sunken: #202027;
-  --color-line: #2a2a31;
-  --color-line-strong: #3a3a44;
-
-  --color-ink: #d7d4cd;
-  --color-ink-secondary: #a8a49c;
-  --color-ink-muted: #837f78;
-  --color-ink-inverse: #0a0a0c;
-
-  --color-brand-50: #241b0c;
-  --color-brand-100: #2f2411;
-  --color-brand-200: #443318;
-  --color-brand-300: #664c24;
-  --color-brand-500: #a8741c;
-  --color-brand-600: #bd8526;
-  --color-brand-700: #d09b3c;
-  --color-brand-800: #dcae59;
-  --color-brand-900: #e8c684;
-
-  --color-brand-solid: #bd8526;
-  --color-brand-solid-hover: #cd9330;
-  --color-brand-solid-active: #dca63f;
-  --color-brand-on-solid: #0f0c07;
-  --color-focus-ring: #dcae59;
-  --color-brand-text: #dcae59;
-  --color-brand-text-strong: #e8c684;
-
-  --color-success-50: #0e2117;
-  --color-success-600: #3f9d6f;
-  --color-success-700: #5cb388;
-  --color-warning-50: #241d0e;
-  --color-warning-600: #bb8f38;
-  --color-warning-700: #cfa964;
-  --color-danger-50: #271311;
-  --color-danger-600: #c9675c;
-  --color-danger-700: #d78b80;
-  --color-info-50: #131f2e;
-  --color-info-600: #6d99c8;
-
-  --shadow-xs: var(--dk-shadow-xs);
-  --shadow-sm: var(--dk-shadow-sm);
-  --shadow-overlay: var(--dk-shadow-overlay);
-}
-
-/*
- * Verdant: the light theme with the flag's green in place of the gold. The
- * greys are the same, because the palette's job is to stay out of the way —
- * only what is meant to be pressed changes colour.
- */
-:root[data-theme="verdant"] {
-  --color-brand-50: #eef7f0;
-  --color-brand-100: #d7ecdc;
-  --color-brand-200: #a9d6b5;
-  --color-brand-300: #74bb88;
-  --color-brand-500: #2f9450;
-  --color-brand-600: #1f7a3e;
-  --color-brand-700: #145c2d;
-  --color-brand-800: #0f4723;
-  --color-brand-900: #0a341a;
-
-  --color-brand-solid: #1f7a3e;
-  --color-brand-solid-hover: #1a6c36;
-  --color-brand-solid-active: #145c2d;
-  --color-brand-on-solid: #ffffff;
-  --color-focus-ring: #145c2d;
-  --color-brand-text: #145c2d;
-  --color-brand-text-strong: #0f4723;
-}
-
-/*
- * Three accents that follow the device. By day each is the light theme with
- * its own colour on what is pressed; by night the same accent, lifted for a
- * dark page, over the shared dark neutrals (which the block above gives them).
- * Minimal on purpose: one colour changes, everything else stays out of the way.
- */
-:root[data-theme="ocean"] {
-  --color-brand-50: #eef5fd;
-  --color-brand-100: #d6e8fb;
-  --color-brand-200: #aecff5;
-  --color-brand-300: #7bb0ec;
-  --color-brand-500: #2f7fd8;
-  --color-brand-600: #1f68be;
-  --color-brand-700: #174f93;
-  --color-brand-800: #123f75;
-  --color-brand-900: #0d2f58;
-  --color-brand-solid: #1f68be;
-  --color-brand-solid-hover: #1a5aa6;
-  --color-brand-solid-active: #174f93;
-  --color-brand-on-solid: #ffffff;
-  --color-focus-ring: #174f93;
-  --color-brand-text: #174f93;
-  --color-brand-text-strong: #123f75;
-}
-
-:root[data-theme="graphite"] {
-  --color-brand-50: #f2f3f5;
-  --color-brand-100: #e4e6ea;
-  --color-brand-200: #c9cdd4;
-  --color-brand-300: #a3aab4;
-  --color-brand-500: #4b5563;
-  --color-brand-600: #2b323b;
-  --color-brand-700: #1f252c;
-  --color-brand-800: #161a1f;
-  --color-brand-900: #0d1013;
-  --color-brand-solid: #1f252c;
-  --color-brand-solid-hover: #2b323b;
-  --color-brand-solid-active: #0d1013;
-  --color-brand-on-solid: #ffffff;
-  --color-focus-ring: #1f252c;
-  --color-brand-text: #1f252c;
-  --color-brand-text-strong: #0d1013;
-}
-
-:root[data-theme="lavender"] {
-  --color-brand-50: #f5f2fd;
-  --color-brand-100: #ebe4fb;
-  --color-brand-200: #d6c8f6;
-  --color-brand-300: #b9a0ee;
-  --color-brand-500: #7c5cd6;
-  --color-brand-600: #6545c0;
-  --color-brand-700: #4f3499;
-  --color-brand-800: #3e2979;
-  --color-brand-900: #2e1f5a;
-  --color-brand-solid: #6545c0;
-  --color-brand-solid-hover: #5a3cb0;
-  --color-brand-solid-active: #4f3499;
-  --color-brand-on-solid: #ffffff;
-  --color-focus-ring: #4f3499;
-  --color-brand-text: #4f3499;
-  --color-brand-text-strong: #3e2979;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="ocean"] {
-    --color-brand-50: #0f1f33;
-    --color-brand-100: #132a45;
-    --color-brand-200: #1b3a5f;
-    --color-brand-300: #28548a;
-    --color-brand-500: #3b82d6;
-    --color-brand-600: #4a93e6;
-    --color-brand-700: #7ab3f0;
-    --color-brand-800: #98c5f4;
-    --color-brand-900: #bcd9f8;
-    --color-brand-solid: #4a93e6;
-    --color-brand-solid-hover: #5da1ec;
-    --color-brand-solid-active: #72aff0;
-    --color-brand-on-solid: #06121f;
-    --color-focus-ring: #98c5f4;
-    --color-brand-text: #98c5f4;
-    --color-brand-text-strong: #bcd9f8;
-  }
-
-  :root[data-theme="graphite"] {
-    --color-brand-50: #1d2227;
-    --color-brand-100: #252b31;
-    --color-brand-200: #333a42;
-    --color-brand-300: #4a535d;
-    --color-brand-500: #9aa3ad;
-    --color-brand-600: #c9d0d7;
-    --color-brand-700: #e3e7eb;
-    --color-brand-800: #eef1f4;
-    --color-brand-900: #f8f9fa;
-    --color-brand-solid: #e3e7eb;
-    --color-brand-solid-hover: #f3f5f7;
-    --color-brand-solid-active: #ffffff;
-    --color-brand-on-solid: #0e1317;
-    --color-focus-ring: #eef1f4;
-    --color-brand-text: #e3e7eb;
-    --color-brand-text-strong: #f8f9fa;
-  }
-
-  :root[data-theme="lavender"] {
-    --color-brand-50: #1d1733;
-    --color-brand-100: #261e44;
-    --color-brand-200: #352a5e;
-    --color-brand-300: #4c3c86;
-    --color-brand-500: #8b6fe0;
-    --color-brand-600: #9d84ea;
-    --color-brand-700: #b9a6f1;
-    --color-brand-800: #cbbdf5;
-    --color-brand-900: #ded4f9;
-    --color-brand-solid: #9d84ea;
-    --color-brand-solid-hover: #ab94ee;
-    --color-brand-solid-active: #b9a6f1;
-    --color-brand-on-solid: #120c24;
-    --color-focus-ring: #cbbdf5;
-    --color-brand-text: #cbbdf5;
-    --color-brand-text-strong: #ded4f9;
-  }
-}
 
 :root {
   /* Google's own light button. */
@@ -482,10 +286,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]),
-  :root[data-theme="ocean"],
-  :root[data-theme="graphite"],
-  :root[data-theme="lavender"] {
+  :root:not([data-theme]) {
     --google-bg: #131314;
     --google-bg-hover: #1f1f20;
     --google-line: #8e918f;
@@ -493,8 +294,7 @@
   }
 }
 
-:root[data-theme="night"],
-:root[data-theme="midnight"] {
+:root[data-theme="night"] {
   /* Google's own dark button. */
   --google-bg: #131314;
   --google-bg-hover: #1f1f20;
@@ -520,15 +320,8 @@
       font-size: calc(96.875% * var(--text-scale, 1));
     }
   }
-  :root[data-text-size="1"] { --text-scale: 0.85; }
-  :root[data-text-size="2"] { --text-scale: 0.9; }
-  :root[data-text-size="3"] { --text-scale: 0.95; }
-  :root[data-text-size="5"] { --text-scale: 1.06; }
-  :root[data-text-size="6"] { --text-scale: 1.12; }
-  :root[data-text-size="7"] { --text-scale: 1.18; }
-  :root[data-text-size="8"] { --text-scale: 1.25; }
-  :root[data-text-size="9"] { --text-scale: 1.33; }
-  :root[data-text-size="10"] { --text-scale: 1.42; }
+  :root[data-text-size="2"] { --text-scale: 1.15; }
+  :root[data-text-size="3"] { --text-scale: 1.3; }
   /* iOS zooms the page into any field set smaller than 16px. */
   @supports (-webkit-touch-callout: none) {
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -740,13 +533,11 @@
  * controls, the space behind a dialog. Without it a chosen dark theme gets
  * light scrollbars, which is the one part of the page the theme cannot paint.
  */
-:root[data-theme="day"],
-:root[data-theme="verdant"] {
+:root[data-theme="day"] {
   color-scheme: light;
 }
 
-:root[data-theme="night"],
-:root[data-theme="midnight"] {
+:root[data-theme="night"] {
   color-scheme: dark;
 }
 
@@ -912,7 +703,6 @@ img[data-broken] {
 @media (prefers-reduced-motion: no-preference) {
   .otp-digit {
     display: inline-block;
-    animation: otp-pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.25);
   }
   .otp[data-invalid] {
     animation: otp-shake 0.36s ease;
@@ -927,16 +717,6 @@ img[data-broken] {
     opacity: 0;
   }
 }
-@keyframes otp-pop {
-  from {
-    transform: translateY(35%) scale(0.6);
-    opacity: 0;
-  }
-  to {
-    transform: none;
-    opacity: 1;
-  }
-}
 @keyframes otp-shake {
   20%,
   60% {
@@ -946,36 +726,6 @@ img[data-broken] {
   80% {
     transform: translateX(5px);
   }
-}
-
-/* ------------------------------------------------------------ the greeting */
-
-/*
- * The dashboard's first card (greeting-card.tsx): a photograph of the sky in
- * Istaravshan for the hour and the weather (weather-photo.tsx, motion.css),
- * the greeting in a light hand in warm white, the name in brass, one action.
- * The card is dark in every theme, so its text never depends on the theme
- * for contrast.
- */
-.greeting-card {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: var(--radius-2xl);
-  border: 1px solid #222b3c;
-  background: #0a0e17;
-  color: #eee9df;
-}
-.greeting-date {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgb(238 233 223 / 0.62);
-}
-.greeting-name {
-  font-family: var(--font-greeting), var(--font-display);
-  color: #d9be8c;
 }
 /* The card's actions: brass for the one that matters, an outline for the rest. */
 /*
@@ -1040,7 +790,6 @@ img[data-broken] {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .notice-list {
@@ -1091,12 +840,6 @@ a.notice-card:active {
   height: 0.5rem;
   border-radius: 999px;
   background: var(--color-brand-solid);
-  animation: notice-breathe 2.4s ease-in-out infinite;
-}
-@keyframes notice-breathe {
-  50% {
-    box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-brand-solid) 18%, transparent);
-  }
 }
 .notice-icon {
   --tone: var(--color-ink-muted);
@@ -1254,17 +997,10 @@ a.notice-card:active {
   display: none;
 }
 .theme-picker-option {
-  animation: theme-option-in 0.28s var(--ease-standard) both;
   animation-delay: calc(var(--i, 0) * 25ms);
 }
 .theme-picker-on {
   background: color-mix(in oklab, var(--color-brand-solid) 10%, transparent);
-}
-@keyframes theme-option-in {
-  from {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
 }
 
 /* The size of the type. The row in Settings, and the panel it opens in the
@@ -1318,7 +1054,6 @@ a.notice-card:active {
   box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.35);
   font-size: 14px;
   line-height: 20px;
-  animation: text-size-rise 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .text-size-panel-head {
   display: flex;
@@ -1406,12 +1141,6 @@ a.notice-card:active {
     opacity: 0;
   }
 }
-@keyframes text-size-rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.97);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .text-size-layer,
   .text-size-panel {
@@ -1454,21 +1183,7 @@ a.notice-card:active {
   opacity: 0;
   transform-box: view-box;
   transform-origin: 60px 38px;
-  animation: support-wave 2.4s cubic-bezier(0.3, 0.6, 0.4, 1) infinite;
   animation-delay: calc(var(--i) * 0.4s);
-}
-@keyframes support-wave {
-  0% {
-    opacity: 0;
-    transform: scale(0.82);
-  }
-  25% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.12);
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .support-wave {
@@ -1583,7 +1298,6 @@ a.notice-card:active {
   border-radius: 0.875rem;
   background: var(--color-surface);
   box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.35);
-  animation: text-size-rise 0.18s ease-out;
 }
 .avatar-editor-menu button {
   display: flex;
@@ -1623,7 +1337,6 @@ a.notice-card:active {
   box-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.5);
   font-size: 14px;
   line-height: 20px;
-  animation: text-size-rise 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 .photo-crop-head {
   display: flex;
@@ -1925,7 +1638,6 @@ a.notice-card:active {
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .support-requests ul {
@@ -2011,7 +1723,6 @@ a.notice-card:active {
   background: var(--color-brand-solid);
   color: var(--color-brand-on-solid);
   font-size: 0.625rem;
-  text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 .archive-tile {
@@ -2110,50 +1821,6 @@ a.archive-row:hover {
   transform: translateY(1px);
 }
 
-.greeting-actions {
-  display: flex;
-  max-width: 28rem;
-  gap: 0.5rem;
-}
-.greeting-action,
-.greeting-action-quiet {
-  display: inline-flex;
-  flex: 0 1 auto;
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 2.5rem;
-  padding: 0 clamp(0.625rem, 3vw, 1rem);
-  border-radius: var(--radius-md);
-  white-space: nowrap;
-  font-size: clamp(0.75rem, 3.4vw, 0.875rem);
-  font-weight: 600;
-  transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard);
-}
-.greeting-action {
-  background: #c8a46a;
-  color: #15110a;
-}
-.greeting-action:hover {
-  background: #d4b47f;
-}
-.greeting-action-quiet {
-  border: 1px solid rgb(238 233 223 / 0.24);
-  color: #eee9df;
-}
-.greeting-action-quiet:hover {
-  border-color: rgb(238 233 223 / 0.45);
-  background: rgb(238 233 223 / 0.06);
-}
-.greeting-action:focus-visible,
-.greeting-action-quiet:focus-visible {
-  outline: 2px solid #d9be8c;
-  outline-offset: 2px;
-}
-
 .google-button {
   background: var(--google-bg);
   border-color: var(--google-line);
@@ -2198,7 +1865,6 @@ a.archive-row:hover {
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.28em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .home-title {
@@ -2218,7 +1884,6 @@ a.archive-row:hover {
   font-size: 0.6em;
   font-weight: 600;
   letter-spacing: 0.22em;
-  text-transform: uppercase;
   vertical-align: 0.12em;
   color: var(--color-brand-text);
 }
@@ -2267,7 +1932,6 @@ a.archive-row:hover {
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.28em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 /* The first box settles once on load; the rest is simply there. */
@@ -2627,7 +2291,6 @@ html[data-native] nav.bar {
   font-size: 0.7rem;
   font-weight: 650;
   letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 .filter-chips {
   display: flex;
@@ -2979,7 +2642,6 @@ html[data-native] nav.bar {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .showcase-rows {
@@ -3056,7 +2718,6 @@ html[data-native] nav.bar {
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-brand-text);
 }
 .show-row-news .show-kicker {
@@ -3147,7 +2808,6 @@ html[data-native] nav.bar {
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .faces-rail {
@@ -3239,7 +2899,6 @@ a.face:hover .face-name {
 .work-chip {
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-brand-text);
 }
 .work-title {
@@ -3386,7 +3045,6 @@ a.updates-card:hover {
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  text-transform: uppercase;
   color: var(--color-brand-text);
 }
 .updates-kicker svg {
@@ -3440,7 +3098,6 @@ a.updates-card:hover {
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .mini-table-wrap {
@@ -3462,7 +3119,6 @@ a.updates-card:hover {
   font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
 }
 .mini-table th {
@@ -3471,7 +3127,6 @@ a.updates-card:hover {
   font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   color: var(--color-ink-muted);
   border-bottom: 1px solid var(--color-line);
 }
