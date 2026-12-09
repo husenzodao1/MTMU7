@@ -194,8 +194,8 @@
       "appBlockedHint": "Turn the refused permission on in Settings → Permissions, then come back to the app."
     },
     "support": {
-      "open": "Online support — write to us",
-      "title": "Online support",
+      "open": "Support",
+      "title": "Support",
       "subtitle": "Have a question? We are here to help.",
       "signInToChat": "Sign in",
       "orLeaveNote": "or leave a message",

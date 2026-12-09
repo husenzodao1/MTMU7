@@ -55,24 +55,24 @@
       "featuresTitle": "What the system does",
       "features": {
         "school": {
-          "title": "The school, online",
-          "body": "Every day-to-day task of the school runs online, in one system: marks, notices, attendance, every pupil's statistics and oversight of the teachers giving lessons, the timetable, school and class news and announcements. All of it is kept in the system without technical limits and fully accountable."
+          "title": "The school in one system",
+          "body": "Marks, attendance, the timetable, homework, news, announcements and pupils’ statistics in one place."
         },
         "parents": {
           "title": "Parents on Telegram",
-          "body": "Every parent and guardian receives regular messages on Telegram — one after another, tied to the lesson schedule, with everything current about their child at the set time."
+          "body": "Parents get their child’s marks and absences on Telegram the same day."
         },
         "whatsapp": {
           "title": "Reach people on WhatsApp",
           "body": "Teachers, parents and the school office reach one another in one tap on WhatsApp — from a profile or from search. A phone number is shown only to those the school allows."
         },
         "support": {
-          "title": "Online support",
-          "body": "Full online support for everyone who uses it: an answer within 20 minutes, and any system problem put right."
+          "title": "Support",
+          "body": "The school’s support desk answers every question and problem."
         },
         "trust": {
           "title": "Safe and fast",
-          "body": "The system gives you a full and worthy guarantee: to do your work safely, more easily, reliably and, above all, faster."
+          "body": "Data is protected, and each person sees only what they are allowed to."
         }
       },
       "motto": "The future of the nation's digital growth is in our hands"

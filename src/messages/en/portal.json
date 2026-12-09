@@ -63,30 +63,6 @@
         "evening": "Good evening",
         "night": "Good night"
       },
-      "wishes": {
-        "morning": "Have a great day and good lessons!",
-        "day": "Wishing you a smooth and successful day!",
-        "evening": "Have a pleasant evening and a good rest!",
-        "night": "Sleep well — tomorrow is a new day."
-      },
-      "weather": {
-        "town": "Istaravshan",
-        "kinds": {
-          "clear": "Clear sky",
-          "partly": "Partly cloudy",
-          "cloudy": "Cloudy",
-          "fog": "Fog",
-          "drizzle": "Drizzle",
-          "rain": "Rain",
-          "snow": "Snow",
-          "storm": "Thunderstorm"
-        }
-      },
-      "faces": {
-        "title": "Faces of the school",
-        "active": "Students",
-        "graduates": "Graduates"
-      },
       "showcase": {
         "title": "Announcements, news and events",
         "announcement": "Announcement",
@@ -604,7 +580,7 @@
       "themeHint": "The portal's colours on this device — on every page at once.",
       "twoFactor": {
         "title": "Two-step verification (2FA)",
-        "description": "After your password, a 6-digit code from an authenticator app (Google Authenticator, Microsoft Authenticator…) is asked for. Even someone who knows your password cannot get in without your phone.",
+        "description": "After the password, a 6-digit code from an authenticator app is asked for. Nobody can sign in without your phone.",
         "on": "On",
         "off": "Off",
         "enable": "Turn on",
