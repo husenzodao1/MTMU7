@@ -26,6 +26,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   const access = await requirePermission("reports.view");
   const t = await getTranslations("admin.reports");
   const tc = await getTranslations("common");
+  const ts = await getTranslations("admin.staff.types");
   const locale = (await getLocale()) as Locale;
   const params = await searchParams;
   const reportParam = firstValue(params.report);
@@ -48,6 +49,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     if (kind === "number") return formatNumber(value, locale, 1);
     if (kind === "percent") return formatPercent(value, locale);
     if (kind === "date") return formatDate(String(value).slice(0, 10), locale);
+    if (kind === "staffType") return ts.has(String(value)) ? ts(String(value)) : String(value);
     return String(value);
   };
 

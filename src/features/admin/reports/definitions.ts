@@ -13,7 +13,7 @@ export interface ReportColumn {
   key: string;
   /** i18n key under admin.reports.columns */
   label: string;
-  kind?: "number" | "percent" | "text" | "date";
+  kind?: "number" | "percent" | "text" | "date" | "staffType";
 }
 
 export interface ReportParams {
@@ -110,7 +110,7 @@ export async function runReport(key: ReportKey, p: ReportParams): Promise<Report
       return {
         columns: [
           { key: "teacher_name", label: "teacher" },
-          { key: "staff_type", label: "staffType" },
+          { key: "staff_type", label: "staffType", kind: "staffType" },
           { key: "classes", label: "classes", kind: "number" },
           { key: "subjects", label: "subjects", kind: "number" },
           { key: "scheduled_lessons_per_week", label: "scheduledLessons", kind: "number" },

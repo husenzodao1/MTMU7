@@ -21,6 +21,11 @@ export async function GET(request: NextRequest) {
 
   const t = await getTranslations("admin.reports.columns");
   const tk = await getTranslations("admin.reports.kinds");
+  const ts = await getTranslations("admin.staff.types");
+  const cell = (row: Record<string, string | number | null>, c: (typeof result.columns)[number]) => {
+    const value = row[c.key] ?? "";
+    return c.kind === "staffType" && ts.has(String(value)) ? ts(String(value)) : value;
+  };
   const locale = (await getLocale()) as Locale;
   const supabase = await createClient();
   await supabase.rpc("write_audit_log", {
@@ -35,12 +40,12 @@ export async function GET(request: NextRequest) {
       period: `${formatShortDate(params.from, locale)} — ${formatShortDate(params.to, locale)}`,
       school: access.school.fullName || access.school.shortName,
       columns: result.columns.map((c) => ({ label: t(c.label), numeric: result.rows.some((row) => typeof row[c.key] === "number") })),
-      rows: result.rows.map((row) => result.columns.map((c) => row[c.key] ?? "")),
+      rows: result.rows.map((row) => result.columns.map((c) => cell(row, c))),
     });
     return pdfResponse(pdf, `report-${key}-${params.to}.pdf`);
   }
 
-  const csv = toCsv(result.rows, result.columns.map((c) => ({ header: t(c.label), value: (row: Record<string, string | number | null>) => row[c.key] ?? "" })));
+  const csv = toCsv(result.rows, result.columns.map((c) => ({ header: t(c.label), value: (row: Record<string, string | number | null>) => cell(row, c) })));
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
