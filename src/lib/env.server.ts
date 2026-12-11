@@ -38,7 +38,14 @@ const serverSchema = z.object({
   // 7AI, the study assistant. Its Google Gemini key, read here on the server
   // and never sent to a browser. Without it the assistant's page says it is
   // not set up yet; nothing else is affected.
-  GEMINI_API_KEY: z.string().trim().regex(/^[A-Za-z0-9_-]{20,200}$/).optional().catch(undefined),
+  // Pasted keys sometimes keep their quotes, and newer Google keys have a dot
+  // in them ("AQ.…"), so both are accepted rather than silently dropped.
+  GEMINI_API_KEY: z
+    .string()
+    .transform((value) => value.trim().replace(/^(["'])(.*)\1$/, "$2").trim())
+    .pipe(z.string().regex(/^[A-Za-z0-9._-]{20,300}$/))
+    .optional()
+    .catch(undefined),
   // Optional: the models to try, in order, comma-separated (lib/ai/stream.ts).
   GEMINI_MODELS: z.string().max(500).optional().catch(undefined),
   // Optional: how many questions one person may ask 7AI in a day.

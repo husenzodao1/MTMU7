@@ -53,8 +53,11 @@ const bodySchema = z.object({
     .max(80),
 });
 
-const fail = (status: number, error: string) =>
-  NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+const fail = (status: number, error: string, reason?: string) => {
+  // Why a question was turned away, without a word of it, so the logs show it.
+  console.warn("[7ai] refused", { status, error, reason: reason ?? error });
+  return NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+};
 
 /** A browser page on another site may not use the visitor's session here. */
 function sameOrigin(request: Request): boolean {
@@ -84,27 +87,30 @@ function history(messages: GeminiTurn[]): GeminiTurn[] {
 }
 
 export async function POST(request: Request) {
-  if (!sameOrigin(request)) return fail(403, "forbidden");
+  if (!sameOrigin(request)) return fail(403, "forbidden", "origin");
 
   const access = await getAccess();
-  if (!access) return fail(401, "unauthorized");
+  if (!access) return fail(401, "unauthorized", "no session");
   if (!access.isActive || access.status === "blocked" || access.status === "pending" || access.status === "rejected") {
-    return fail(403, "forbidden");
+    return fail(403, "forbidden", `account ${access.status}${access.isActive ? "" : " inactive"}`);
   }
 
   let parsed: z.infer<typeof bodySchema>;
   try {
     const result = bodySchema.safeParse(await request.json());
-    if (!result.success) return fail(400, "bad_request");
+    if (!result.success) return fail(400, "bad_request", `body: ${result.error.issues[0]?.path.join(".") ?? "?"}`);
     parsed = result.data;
   } catch {
-    return fail(400, "bad_request");
+    return fail(400, "bad_request", "body not json");
   }
   const turns = history(parsed.messages);
-  if (turns.length === 0 || turns.at(-1)!.role !== "user") return fail(400, "bad_request");
+  if (turns.length === 0 || turns.at(-1)!.role !== "user") return fail(400, "bad_request", "no question");
 
   const apiKey = serverEnv.GEMINI_API_KEY;
-  if (!apiKey) return fail(503, "not_configured");
+  if (!apiKey) {
+    // Present but unreadable means the value's format, not its absence.
+    return fail(503, "not_configured", process.env.GEMINI_API_KEY ? "key format not recognised" : "key missing");
+  }
 
   // One question counted per request, before the model is asked.
   const limit = serverEnv.AI_DAILY_LIMIT ?? DEFAULT_DAILY_LIMIT;
@@ -116,11 +122,11 @@ export async function POST(request: Request) {
     // assistant down; anything else is refused rather than left uncounted.
     if (turnError.code !== "PGRST202" && turnError.code !== "42883") {
       console.error("[7ai] counter failed", { code: turnError.code, message: turnError.message });
-      return fail(503, "unavailable");
+      return fail(503, "unavailable", "counter");
     }
     console.warn("[7ai] daily counter not installed; answering without a limit");
   } else if (typeof turn === "number") {
-    if (turn < 0) return fail(429, "limit");
+    if (turn < 0) return fail(429, "limit", "daily limit");
     left = turn;
   }
 
