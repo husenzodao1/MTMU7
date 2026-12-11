@@ -7,6 +7,7 @@ import {
   Ticket, UserCheck, UserCog, UserRound, Users, UsersRound, Globe, Activity, School, Building2, BookMarked, Headset, Sparkles,
   type LucideIcon,
 } from "lucide-react";
+import { SevenAiMark } from "@/components/brand/seven-ai-mark";
 import type { IconName } from "@/components/shell/navigation";
 
 const ICONS: Record<IconName, LucideIcon> = {
@@ -58,6 +59,8 @@ const ICONS: Record<IconName, LucideIcon> = {
 };
 
 export function NavIcon({ name, className }: { name: IconName; className?: string }) {
+  // 7AI has a mark of its own, as wide as a word; it takes the icon's height.
+  if (name === "ai") return <SevenAiMark className={(className ?? "size-[18px] shrink-0").replace(/\bsize-/g, "h-")} strokeWidth={1.9} />;
   const Icon = ICONS[name] ?? FileText;
   return <Icon className={className ?? "size-[18px] shrink-0"} strokeWidth={1.75} aria-hidden />;
 }

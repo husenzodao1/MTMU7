@@ -10,6 +10,7 @@ import {
   readChunk,
   shouldFallBack,
   splitFollowups,
+  thinkingFor,
 } from "../../src/lib/ai/stream.ts";
 import { shortName, studentBlock, summarizeMarks, teacherBlock, trendOf, type MarkRow } from "../../src/lib/ai/grade-summary.ts";
 import { buildSystemPrompt } from "../../src/lib/ai/prompt.ts";
@@ -99,9 +100,28 @@ describe("7AI and Gemini", () => {
     const chunk = readChunk({
       candidates: [{ content: { parts: [{ text: "думаю", thought: true }, { text: "Салом" }] }, finishReason: "STOP" }],
     });
-    assert.deepEqual(chunk, { text: "Салом", finish: "STOP", blocked: null });
+    assert.deepEqual(chunk, { text: "Салом", finish: "STOP", blocked: null, calls: [], parts: [] });
     assert.equal(readChunk({ promptFeedback: { blockReason: "SAFETY" } }).blocked, "SAFETY");
-    assert.deepEqual(readChunk(null), { text: "", finish: null, blocked: null });
+    assert.deepEqual(readChunk(null), { text: "", finish: null, blocked: null, calls: [], parts: [] });
+  });
+
+  it("keeps a call to a tool as it came, signature and all", () => {
+    const part = { functionCall: { name: "search_school", args: { query: "алгебра" } }, thoughtSignature: "sig" };
+    const chunk = readChunk({ candidates: [{ content: { parts: [part] } }] });
+    assert.deepEqual(chunk.calls, [{ name: "search_school", args: { query: "алгебра" } }]);
+    assert.deepEqual(chunk.parts, [part]);
+    assert.equal(chunk.text, "");
+    const odd = readChunk({ candidates: [{ content: { parts: [{ functionCall: { name: "x", args: [1] } }] } }] });
+    assert.deepEqual(odd.calls, [{ name: "x", args: {} }]);
+  });
+
+  it("asks each model to think only a little", () => {
+    assert.deepEqual(thinkingFor("gemini-3.8-flash"), { thinkingLevel: "low" });
+    assert.deepEqual(thinkingFor("gemini-3.5-flash-lite"), { thinkingLevel: "low" });
+    assert.deepEqual(thinkingFor("gemini-2.5-flash"), { thinkingBudget: 512 });
+    assert.equal(thinkingFor("gemini-2.5-flash-lite"), null);
+    assert.equal(thinkingFor("gemini-2.0-flash"), null);
+    assert.equal(thinkingFor("something-else"), null);
   });
 
   it("separates follow-up questions and hides a half-arrived marker", () => {

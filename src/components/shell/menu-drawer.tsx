@@ -36,9 +36,9 @@ function movesSideways(target: EventTarget | null) {
  * In the messenger a sideways swipe is the messages' own — a message swiped
  * to answer it, the stories and the filters scrolled — so the menu does not
  * come out under a finger there at all, wherever the swipe starts; its
- * button still opens it.
+ * button still opens it. In 7AI a swipe to the right opens the chats instead.
  */
-const MESSENGER = /^\/(messages|support\/chat)(\/|$)/;
+const MESSENGER = /^\/(messages|support\/chat|ai)(\/|$)/;
 
 /** Another overlay (a dialog, a menu, a sheet) is open: swipes belong to it. */
 function otherOverlayOpen(panel: HTMLElement | null) {

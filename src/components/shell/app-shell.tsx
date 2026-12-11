@@ -15,6 +15,7 @@ import { useWarmVisibleLinks } from "@/components/shell/visible-links";
 import { useWarmPages } from "@/components/shell/warm-pages";
 import { MenuDrawer } from "@/components/shell/menu-drawer";
 import { NavIcon } from "@/components/shell/nav-icon";
+import { SevenAiMark } from "@/components/brand/seven-ai-mark";
 import type { NavGroup, NavItem } from "@/components/shell/navigation";
 import { RouteSkeleton } from "@/components/skeletons/route-skeleton";
 import { SOCIAL_LINE } from "@/components/site/social-lines";
@@ -424,6 +425,8 @@ export function AppShell({ variant, school, user, groups, mobileBar, unreadNotif
     recount();
   }, [onNotifications, recount]);
   const hasBar = Boolean(mobileBar && mobileBar.length > 0);
+  // 7AI takes the whole screen: no bottom bar under it.
+  const onAi = pathname === "/ai" || pathname.startsWith("/ai/");
   // On the website a tap shows the shape of the page on its way at once; the
   // app keeps the page in front until the next is there (from the device).
   const inApp = useInApp();
@@ -488,7 +491,7 @@ export function AppShell({ variant, school, user, groups, mobileBar, unreadNotif
         {/* As tall as the screen at least, so the footer sits at the foot of a
             short page; on a phone it ends where the bottom bar begins, so the
             bar never covers it. */}
-        <div className={cn("flex min-h-dvh min-w-0 flex-col", hasBar && "shell-over-bar")}>
+        <div className={cn("flex min-h-dvh min-w-0 flex-col", hasBar && !onAi && "shell-over-bar")}>
           {/* The phone's status bar is above it (--strip-h), so it pads itself below. */}
           <header className="shell-header sticky top-0 z-30 flex h-[calc(3.5rem+var(--strip-h))] items-center gap-1.5 border-b border-line bg-surface/95 px-2.5 pt-[var(--strip-h)] backdrop-blur-[2px] sm:px-5 print:hidden">
             <button
@@ -527,15 +530,27 @@ export function AppShell({ variant, school, user, groups, mobileBar, unreadNotif
               </Link>
             )}
 
-            {/* Settings: the gear, always at the top. */}
-            <Link
-              href="/settings"
-              className="shell-icon"
-              aria-label={t("nav.settings")}
-              aria-current={pathname === "/settings" ? "page" : undefined}
-            >
-              <Settings className="size-[1.125rem]" strokeWidth={1.75} aria-hidden />
-            </Link>
+            {/* In the portal, 7AI at the top (Settings is in the menu); in the
+                office, which has no 7AI, the gear. */}
+            {hasBar ? (
+              <Link
+                href="/ai"
+                className="shell-icon shell-ai"
+                aria-label={t("nav.ai")}
+                aria-current={onAi ? "page" : undefined}
+              >
+                <SevenAiMark className="h-[1.125rem]" strokeWidth={1.9} />
+              </Link>
+            ) : (
+              <Link
+                href="/settings"
+                className="shell-icon"
+                aria-label={t("nav.settings")}
+                aria-current={pathname === "/settings" ? "page" : undefined}
+              >
+                <Settings className="size-[1.125rem]" strokeWidth={1.75} aria-hidden />
+              </Link>
+            )}
 
             {/* The face is the way to one's own profile. On a phone in the portal
                 the profile is a tab of the bottom bar instead; on a computer and
@@ -569,7 +584,7 @@ export function AppShell({ variant, school, user, groups, mobileBar, unreadNotif
 
         <DevicePermissions locale={locale} userId={user.id} />
 
-        {mobileBar && hasBar ? <BottomBar items={mobileBar} pathname={pathname} goingTo={goingTo} unread={notifications} rings={rings} /> : null}
+        {mobileBar && hasBar && !onAi ? <BottomBar items={mobileBar} pathname={pathname} goingTo={goingTo} unread={notifications} rings={rings} /> : null}
       </div>
       <MenuDrawer open={drawerOpen} onOpenChange={setDrawerOpen} label={school.fullName || school.name} appRoot={appRoot} trigger={burger} footer={<MenuFoot socials={socials} />}>
         {sidebar(() => setDrawerOpen(false))}

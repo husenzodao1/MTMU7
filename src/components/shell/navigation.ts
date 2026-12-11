@@ -70,6 +70,8 @@ const PORTAL_RULES: Rule[] = [
   { item: { key: "contacts", href: "/friends", icon: "contacts", labelKey: "nav.contacts" }, visible: (a) => hasModule(a, "friends") },
   // The study assistant, one place before the last item.
   { item: { key: "ai", href: "/ai", icon: "ai", labelKey: "nav.ai" }, visible: () => true },
+  // The header carries 7AI where the gear was; Settings lives here.
+  { item: { key: "settings", href: "/settings", icon: "settings", labelKey: "nav.settings" }, visible: () => true },
   // Last, like any other item: the floating button that used to sit over
   // every page is gone.
   { item: SUPPORT, visible: () => true },
