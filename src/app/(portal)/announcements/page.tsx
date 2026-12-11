@@ -52,7 +52,7 @@ export default async function AnnouncementsPage() {
                     ) : null}
                     <h2 className="text-xl font-semibold">{item.title}</h2>
                     {canManage ? (
-                      <Link href={`/admin/announcements/${item.id}`} className="ms-auto inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink-secondary hover:border-brand-300 hover:text-ink">
+                      <Link href={`/admin/announcements/${item.id}`} className="btn ms-auto inline-flex items-center gap-1 rounded-full border border-line px-2.5 py-1 text-xs font-medium text-ink-secondary hover:border-brand-300 hover:text-ink">
                         <Settings2 className="size-3.5" aria-hidden />
                         {t("manage")}
                       </Link>

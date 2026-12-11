@@ -7,7 +7,7 @@ export type IconName =
   | "announcements" | "events" | "documents" | "messages" | "notifications" | "admin" | "contacts"
   | "students" | "staff" | "guardians" | "users" | "approvals" | "invitations" | "years" | "classes" | "subjects"
   | "gradebook" | "timetable" | "media" | "website" | "broadcasts" | "moderation" | "school" | "roles" | "modules"
-  | "platform" | "reports" | "analytics" | "audit" | "settings" | "status" | "search" | "support" | "archive" | "profile";
+  | "platform" | "reports" | "analytics" | "audit" | "settings" | "status" | "search" | "support" | "archive" | "profile" | "ai";
 
 export interface NavItem {
   key: string;
@@ -68,6 +68,8 @@ const PORTAL_RULES: Rule[] = [
   { item: { key: "documents", href: "/documents", icon: "documents", labelKey: "nav.documents" }, visible: moduleAnd("documents", "documents.view") },
   { item: { key: "notifications", href: "/notifications", icon: "notifications", labelKey: "nav.notifications" }, visible: () => true },
   { item: { key: "contacts", href: "/friends", icon: "contacts", labelKey: "nav.contacts" }, visible: (a) => hasModule(a, "friends") },
+  // The study assistant, one place before the last item.
+  { item: { key: "ai", href: "/ai", icon: "ai", labelKey: "nav.ai" }, visible: () => true },
   // Last, like any other item: the floating button that used to sit over
   // every page is gone.
   { item: SUPPORT, visible: () => true },

@@ -67,6 +67,8 @@ export async function portalShellNav(access: Access): Promise<{ groups: NavGroup
     short(pick("teach") ?? pick("schedule")),
     short(pick("homework") ?? pick("library")),
     short(pick("notifications")),
+    // 7AI, one place before the last tab.
+    short(pick("ai")),
     // One's own page is a tab; Settings is the gear in the header.
     short({ key: "profile", href: "/profile", icon: "profile", labelKey: "nav.profile" }),
   ].filter((i): i is NavItem => Boolean(i));
