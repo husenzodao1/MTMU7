@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import { AI_TOOLS } from "@/features/ai/tools";
 import { streamGemini } from "@/lib/ai/gemini";
 import { parseModelList } from "@/lib/ai/stream";
 import { serverEnv } from "@/lib/env.server";
@@ -125,5 +126,27 @@ export async function GET(request: Request) {
     events.push({ thrown: error instanceof Error ? error.message : String(error) });
   }
   result.answer = { text: text.slice(0, 300), events, ms: Date.now() - began };
+
+  // The chat's own request shape: with the look-up tool on offer.
+  const began2 = Date.now();
+  const events2: unknown[] = [];
+  let text2 = "";
+  try {
+    for await (const event of streamGemini({
+      apiKey,
+      models: parseModelList(serverEnv.GEMINI_MODELS),
+      system: "You are 7AI, a study assistant. Answer briefly in Tajik.",
+      turns: [{ role: "user", text: "Салом! Ту кистӣ?" }],
+      signal: AbortSignal.timeout(45_000),
+      tools: AI_TOOLS,
+      runTool: async () => ({ results: [] }),
+    })) {
+      if (event.type === "text") text2 += event.text;
+      else events2.push({ ...event, ms: Date.now() - began2 });
+    }
+  } catch (error) {
+    events2.push({ thrown: error instanceof Error ? error.message : String(error) });
+  }
+  result.chat = { text: text2.slice(0, 400), events: events2, ms: Date.now() - began2 };
   return NextResponse.json(result, { headers: { "Cache-Control": "no-store" } });
 }
