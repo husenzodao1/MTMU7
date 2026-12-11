@@ -9,7 +9,7 @@
  * Tried in order. When one is overloaded, rate-limited or gone, the next one
  * answers. GEMINI_MODELS overrides the list with comma-separated names.
  */
-export const DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash"] as const;
+export const DEFAULT_MODELS = ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"] as const;
 
 const MODEL_NAME = /^[a-z0-9][a-z0-9.-]{2,60}$/;
 

@@ -42,7 +42,7 @@ const serverSchema = z.object({
   // in them ("AQ.…"), so both are accepted rather than silently dropped.
   GEMINI_API_KEY: z
     .string()
-    .transform((value) => value.trim().replace(/^(["'])(.*)\1$/, "$2").trim())
+    .transform((value) => readGeminiKey(value))
     .pipe(z.string().regex(/^[A-Za-z0-9._-]{20,300}$/))
     .optional()
     .catch(undefined),
@@ -51,6 +51,22 @@ const serverSchema = z.object({
   // Optional: how many questions one person may ask 7AI in a day.
   AI_DAILY_LIMIT: z.coerce.number().int().min(1).max(10_000).optional().catch(undefined),
 });
+
+/**
+ * The Gemini key out of whatever was pasted: a bare key, one in quotes, or a
+ * line like `GEMINI_API_KEY=AIza…` or `key: "AIza…"` copied whole. Google's
+ * keys look like `AIza` + 35 characters, or newer ones `AQ.` + more, and
+ * never contain spaces, so any that crept in are dropped.
+ */
+export function readGeminiKey(input: string): string {
+  // A key never has spaces in it; one that does was split when pasted.
+  const raw = input.replace(/^\s*[A-Z_]*API_KEY\s*[=:]\s*/, "").replace(/\s+/g, "");
+  const classic = raw.match(/AIza[0-9A-Za-z_-]{30,}/);
+  if (classic) return classic[0];
+  const dotted = raw.match(/AQ\.[0-9A-Za-z._-]{20,}/);
+  if (dotted) return dotted[0];
+  return raw.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
+}
 
 /** Server-only configuration. Never import from client components. */
 export const serverEnv = serverSchema.parse({
