@@ -83,6 +83,30 @@ export async function GET(request: Request) {
   }
   result.vertex = vertex;
 
+  // The same key passed other ways, in case the header form is the problem.
+  const ways: unknown[] = [];
+  const body = JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with OK 7." }] }] });
+  const tries: { name: string; url: string; headers: Record<string, string> }[] = [
+    { name: "gl-query", url: `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, headers: {} },
+    { name: "gl-bearer", url: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", headers: { authorization: `Bearer ${apiKey}` } },
+    { name: "vx-query", url: `https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, headers: {} },
+    { name: "vx-bearer", url: "https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent", headers: { authorization: `Bearer ${apiKey}` } },
+  ];
+  for (const attempt of tries) {
+    try {
+      const response = await fetch(attempt.url, {
+        method: "POST",
+        headers: { "content-type": "application/json", ...attempt.headers },
+        body,
+        signal: AbortSignal.timeout(20_000),
+      });
+      ways.push({ way: attempt.name, status: response.status, body: (await response.text()).replace(/\s+/g, " ").slice(0, 260) });
+    } catch (error) {
+      ways.push({ way: attempt.name, failed: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  result.ways = ways;
+
   const began = Date.now();
   const events: unknown[] = [];
   let text = "";
