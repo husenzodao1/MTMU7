@@ -67,6 +67,22 @@ export async function GET(request: Request) {
     result.list = { failed: error instanceof Error ? error.message : String(error) };
   }
 
+  const vertex: unknown[] = [];
+  for (const model of ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview"]) {
+    try {
+      const response = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: "Reply with OK 7." }] }] }),
+        signal: AbortSignal.timeout(20_000),
+      });
+      vertex.push({ model, status: response.status, body: (await response.text()).replace(/\s+/g, " ").slice(0, 220) });
+    } catch (error) {
+      vertex.push({ model, failed: error instanceof Error ? error.message : String(error) });
+    }
+  }
+  result.vertex = vertex;
+
   const began = Date.now();
   const events: unknown[] = [];
   let text = "";

@@ -14,6 +14,16 @@ import { createSseParser, readChunk, shouldFallBack, thinkingFor, type GeminiCal
  */
 
 const ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
+/**
+ * Keys that start with "AQ." are Vertex AI (express mode) keys: Google's
+ * Gemini API refuses them, but Vertex AI answers to them with the same
+ * request and the same stream.
+ */
+const VERTEX_ENDPOINT = "https://aiplatform.googleapis.com/v1/publishers/google/models";
+
+export function endpointFor(apiKey: string): string {
+  return apiKey.startsWith("AQ.") ? VERTEX_ENDPOINT : ENDPOINT;
+}
 /** How long a model may take to start answering. */
 const START_TIMEOUT_MS = 20_000;
 /** How long an answer may pause between pieces. */
@@ -175,7 +185,7 @@ async function* request(options: StreamOptions, model: string, body: string, pro
   try {
     let response: Response;
     try {
-      response = await fetch(`${ENDPOINT}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
+      response = await fetch(`${endpointFor(options.apiKey)}/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": options.apiKey },
         body,
