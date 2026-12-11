@@ -251,7 +251,8 @@ export function AiChat({ userId, firstName, suggestions }: { userId: string; fir
   const followRef = useRef(true);
   const swipeRef = useRef<{ x: number; y: number; open: boolean } | null>(null);
 
-  const chat = store.chats.find((c) => c.id === store.current) ?? null;
+  const currentId = store.current;
+  const chat = store.chats.find((c) => c.id === currentId) ?? null;
   const messages = useMemo(() => chat?.messages ?? [], [chat]);
 
   // What is kept on this device, read once the page is in place (the server has none of it).
@@ -423,8 +424,8 @@ export function AiChat({ userId, firstName, suggestions }: { userId: string; fir
       const text = question.trim().slice(0, MAX_INPUT);
       const sending = photo;
       if ((!text && !sending) || busy) return;
-      const chatId = store.current ?? newId();
-      if (!store.current) setStore((was) => ({ ...was, current: chatId }));
+      const chatId = currentId ?? newId();
+      if (!currentId) setStore((was) => ({ ...was, current: chatId }));
       const thread: Message[] = [...messages, { id: newId(), role: "user", text: text || t("photoQuestion"), thumb: sending?.thumb }];
       setInput("");
       setPhoto(null);
@@ -432,15 +433,15 @@ export function AiChat({ userId, firstName, suggestions }: { userId: string; fir
       setAttachOpen(false);
       void run(chatId, thread, sending);
     },
-    [busy, messages, photo, run, store.current, t],
+    [busy, currentId, messages, photo, run, t],
   );
 
   const regenerate = useCallback(() => {
-    if (busy || !store.current) return;
+    if (busy || !currentId) return;
     const lastUser = messages.findLastIndex((m) => m.role === "user");
     if (lastUser < 0) return;
-    void run(store.current, messages.slice(0, lastUser + 1), null);
-  }, [busy, messages, run, store.current]);
+    void run(currentId, messages.slice(0, lastUser + 1), null);
+  }, [busy, currentId, messages, run]);
 
   const stop = () => abortRef.current?.abort();
 
