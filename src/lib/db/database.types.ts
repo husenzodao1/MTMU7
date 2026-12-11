@@ -5833,6 +5833,7 @@ export type Database = {
       admin_set_user_roles: { Args: { p_user_id: string; p_role_ids: string[] }; Returns: undefined };
       admin_set_user_status: { Args: { p_user_id: string; p_status: string; p_reason?: string }; Returns: undefined };
       advance_academic_year: { Args: { p_name: string; p_start: string; p_end: string }; Returns: Json };
+      ai_take_turn: { Args: { p_daily_limit: number }; Returns: number };
       analytics_overview: { Args: { p_school_id?: string }; Returns: Json };
       change_student_status: { Args: { p_student_ids: string[]; p_status: string; p_effective_date?: string; p_reason?: string }; Returns: number };
       class_substitutions: { Args: { p_class_id: string }; Returns: { substitution_date: string | null; period_number: number | null; subject_tg: string | null; subject_ru: string | null; subject_en: string | null; teacher_name: string | null; room_name: string | null; reason: string | null }[] };

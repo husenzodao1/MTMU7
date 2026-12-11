@@ -6,6 +6,7 @@
  */
 export async function forgetKeptPages(): Promise<void> {
   forgetInstalled();
+  forgetAiChats();
   if (typeof caches === "undefined") return;
   await Promise.all(["pages-v1", "data-v1", "media-v1"].map((name) => caches.delete(name).catch(() => false)));
 }
@@ -65,5 +66,19 @@ export function forgetInstalled(): void {
     window.localStorage.removeItem(INSTALLED);
   } catch {
     // Nothing kept, nothing to forget.
+  }
+}
+
+/** The talks with 7AI kept on the device (features/ai/chat.tsx): nobody else's to read after a sign-out. */
+function forgetAiChats(): void {
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i);
+      if (key?.startsWith("7ai:")) keys.push(key);
+    }
+    for (const key of keys) window.localStorage.removeItem(key);
+  } catch {
+    // No storage on this device: nothing was kept.
   }
 }

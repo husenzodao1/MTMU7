@@ -44,7 +44,7 @@ export function GreetingCard({
       <h1 id="greeting-title" className="mt-1 text-xl font-semibold text-ink sm:text-2xl">
         {name ? `${t(`greetings.${part}`)}, ${name}` : t(`greetings.${part}`)}
       </h1>
-      {actions ? <div className="mt-4 flex flex-wrap gap-2">{actions}</div> : null}
+      {actions ? <div className="mt-4 grid max-w-md grid-flow-col auto-cols-fr gap-2 *:w-full *:min-w-0 *:whitespace-normal">{actions}</div> : null}
     </section>
   );
 }

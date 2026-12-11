@@ -35,6 +35,14 @@ const serverSchema = z.object({
   // it downloads or base64-encoded. Absent or unreadable means the app simply
   // gets no pushes; nothing else is affected.
   FIREBASE_SERVICE_ACCOUNT: z.string().min(100).optional().catch(undefined),
+  // 7AI, the study assistant. Its Google Gemini key, read here on the server
+  // and never sent to a browser. Without it the assistant's page says it is
+  // not set up yet; nothing else is affected.
+  GEMINI_API_KEY: z.string().trim().regex(/^[A-Za-z0-9_-]{20,200}$/).optional().catch(undefined),
+  // Optional: the models to try, in order, comma-separated (lib/ai/stream.ts).
+  GEMINI_MODELS: z.string().max(500).optional().catch(undefined),
+  // Optional: how many questions one person may ask 7AI in a day.
+  AI_DAILY_LIMIT: z.coerce.number().int().min(1).max(10_000).optional().catch(undefined),
 });
 
 /** Server-only configuration. Never import from client components. */
@@ -49,6 +57,9 @@ export const serverEnv = serverSchema.parse({
   VAPID_PRIVATE_KEY: process.env.VAPID_PRIVATE_KEY || undefined,
   VAPID_SUBJECT: process.env.VAPID_SUBJECT || undefined,
   FIREBASE_SERVICE_ACCOUNT: process.env.FIREBASE_SERVICE_ACCOUNT || undefined,
+  GEMINI_API_KEY: process.env.GEMINI_API_KEY || undefined,
+  GEMINI_MODELS: process.env.GEMINI_MODELS || undefined,
+  AI_DAILY_LIMIT: process.env.AI_DAILY_LIMIT || undefined,
 });
 
 /** The channel the school publishes to, and the bot insists on. */

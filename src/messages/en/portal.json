@@ -740,6 +740,62 @@
       "askSee": "See the request in Support",
       "askSent": "Request sent to the administrator",
       "askLocked": "{name}'s WhatsApp is closed"
+    },
+    "ai": {
+      "subtitle": "The school's study assistant",
+      "hello": "Hello, {name}!",
+      "helloNoName": "Hello!",
+      "intro": "I'm 7AI. I help with lessons, homework and exercises, and I look at marks with you.",
+      "placeholder": "Ask 7AI…",
+      "send": "Send",
+      "stop": "Stop",
+      "copy": "Copy",
+      "copied": "Copied",
+      "like": "Good answer",
+      "dislike": "Bad answer",
+      "regenerate": "Answer again",
+      "newChat": "New chat",
+      "followups": "Follow-up questions",
+      "thinking": "7AI is thinking…",
+      "code": "Code",
+      "preview": "Preview",
+      "disclaimer": "7AI can make mistakes. Check important answers with a teacher.",
+      "errors": {
+        "not_configured": "7AI isn't set up yet. Please contact the site administrator.",
+        "limit": "You've reached today's question limit. Ask again tomorrow.",
+        "unavailable": "7AI is busy right now. Try again in a few minutes.",
+        "blocked": "This question can't be answered. Try wording it differently.",
+        "interrupted": "The answer was cut off. Ask for it again.",
+        "network": "Couldn't connect. Check the internet and try again.",
+        "signin": "Your session has ended. Please sign in again.",
+        "generic": "Something went wrong. Please try again."
+      },
+      "suggestions": {
+        "student": [
+          "Analyse my marks",
+          "Which subjects are my weakest, and what should I do?",
+          "Explain quadratic equations with an example",
+          "Make a study plan for the exam"
+        ],
+        "parent": [
+          "Analyse my child's marks",
+          "Which subjects does my child need help with?",
+          "How can I help my child with homework?",
+          "Make a weekly study plan"
+        ],
+        "teacher": [
+          "Analyse how my classes are doing",
+          "Which students need help?",
+          "Write a lesson plan on fractions",
+          "Write 5 quiz questions with answers"
+        ],
+        "staff": [
+          "Write a lesson plan",
+          "Write 5 quiz questions with answers",
+          "Explain the Pythagorean theorem with an example",
+          "Tips for studying better"
+        ]
+      }
     }
   },
   "reportCard": {

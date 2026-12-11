@@ -7,7 +7,7 @@
 /** Signed-in area: an anonymous visitor is sent to the sign-in page. */
 export const PORTAL_PREFIXES = [
   "/dashboard", "/admin", "/teach", "/library", "/notifications", "/profile", "/settings",
-  "/schedule", "/grades", "/attendance", "/homework", "/children", "/friends", "/access-denied",
+  "/schedule", "/grades", "/attendance", "/homework", "/children", "/friends", "/access-denied", "/ai",
   // The desk inside the portal; /support alone is public, for somebody who
   // cannot sign in and needs to say so.
   "/support/contact",
