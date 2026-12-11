@@ -122,7 +122,7 @@ export function parseChatInline(source: string): ChatInline[] {
       const fence = "`".repeat(ticks);
       const end = source.indexOf(fence, i + ticks);
       if (end > i) {
-        push({ type: "code", value: source.slice(i + ticks, end).replace(/^ (.*) $/s, "$1") });
+        push({ type: "code", value: source.slice(i + ticks, end).replace(/^ ([\s\S]*) $/, "$1") });
         i = end + ticks;
         continue;
       }
