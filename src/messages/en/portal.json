@@ -775,27 +775,73 @@
           "Analyse my marks",
           "Which subjects are my weakest, and what should I do?",
           "Explain quadratic equations with an example",
-          "Make a study plan for the exam"
+          "Make a study plan for the exam",
+          "Find an algebra textbook in the library",
+          "Make a 5-question biology quiz",
+          "Explain Newton's second law simply",
+          "Check my essay for mistakes",
+          "Practise English words with me",
+          "Teach me the times tables with a game"
         ],
         "parent": [
           "Analyse my child's marks",
           "Which subjects does my child need help with?",
           "How can I help my child with homework?",
-          "Make a weekly study plan"
+          "Make a weekly study plan",
+          "Find my child's class textbooks in the library",
+          "How can I get my child to enjoy reading?",
+          "How do I contact the class teacher?",
+          "Tips for preparing for exams"
         ],
         "teacher": [
           "Analyse how my classes are doing",
           "Which students need help?",
           "Write a lesson plan on fractions",
-          "Write 5 quiz questions with answers"
+          "Write 5 quiz questions with answers",
+          "Suggest a group task for the next lesson",
+          "Write a 10-question physics quiz",
+          "Explain photosynthesis simply",
+          "Find a teaching guide in the library"
         ],
         "staff": [
           "Write a lesson plan",
           "Write 5 quiz questions with answers",
           "Explain the Pythagorean theorem with an example",
-          "Tips for studying better"
+          "Tips for studying better",
+          "Find a book in the library",
+          "Find a subject teacher's contact",
+          "Explain a percentage problem with an example",
+          "Tips for managing time"
         ]
-      }
+      },
+      "greeting": {
+        "morning": "Good morning",
+        "day": "Good afternoon",
+        "evening": "Good evening",
+        "night": "Hi"
+      },
+      "greetingName": "{greeting}, {name}",
+      "nudge": {
+        "morning": "Where shall we start today?",
+        "day": "What shall we learn today?",
+        "evening": "Shall we do the homework together?",
+        "night": "What shall we revise before bed?"
+      },
+      "back": "Back",
+      "history": "Chats",
+      "historyEmpty": "No chats yet. Ask your first question.",
+      "today": "Today",
+      "earlier": "Earlier",
+      "deleteChat": "Delete chat",
+      "photoChat": "Photo",
+      "attach": "Add a photo",
+      "camera": "Take a photo",
+      "gallery": "From gallery",
+      "removePhoto": "Remove photo",
+      "photo": "Photo",
+      "photoFailed": "This photo couldn't be opened. Choose another one.",
+      "photoQuestion": "What's in this photo? Explain it.",
+      "close": "Close"
     }
   },
   "reportCard": {

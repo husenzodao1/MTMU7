@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { loadAiContext } from "@/features/ai/context";
+import { AI_TOOLS, runAiTool } from "@/features/ai/tools";
 import { streamGemini, type GeminiTurn } from "@/lib/ai/gemini";
 import { buildSystemPrompt } from "@/lib/ai/prompt";
 import { parseModelList } from "@/lib/ai/stream";
@@ -11,13 +12,14 @@ import { createClient } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /**
  * 7AI's answers. The browser sends the conversation (it is kept on the
  * person's device, not here); the server adds who is asking and their own
  * marks, asks Gemini, and streams the answer back as lines of JSON:
  *   {"t":"start","left":57}   questions left today
+ *   {"t":"tool"}              looking something up on the portal first
  *   {"t":"delta","text":"…"}  the next piece of the answer
  *   {"t":"done"}              finished
  *   {"t":"error","code":"…"}  stopped: unavailable | blocked | interrupted | config
@@ -27,11 +29,26 @@ export const maxDuration = 60;
 const DEFAULT_DAILY_LIMIT = 60;
 const MAX_TURNS = 24;
 const MAX_HISTORY_CHARS = 40_000;
+/** A photo, already made small on the device: about 2 MB of base64 at most. */
+const MAX_IMAGE_CHARS = 2_800_000;
+
+const imageSchema = z.object({
+  mimeType: z.enum(["image/jpeg", "image/png", "image/webp"]),
+  data: z.string().min(16).max(MAX_IMAGE_CHARS).regex(/^[A-Za-z0-9+/]+={0,2}$/),
+});
 
 const bodySchema = z.object({
   locale: z.enum(LOCALES).catch("tg"),
   messages: z
-    .array(z.object({ role: z.enum(["user", "model"]), text: z.string().trim().min(1).max(12_000) }))
+    .array(
+      z
+        .object({
+          role: z.enum(["user", "model"]),
+          text: z.string().trim().max(12_000),
+          images: z.array(imageSchema).max(3).optional(),
+        })
+        .refine((m) => m.text.length > 0 || (m.role === "user" && (m.images?.length ?? 0) > 0))
+    )
     .min(1)
     .max(80),
 });
@@ -56,7 +73,8 @@ function history(messages: GeminiTurn[]): GeminiTurn[] {
   const kept: GeminiTurn[] = [];
   let size = 0;
   for (let i = messages.length - 1; i >= 0 && kept.length < MAX_TURNS; i--) {
-    const turn = messages[i]!;
+    // Photos go with the newest question only; earlier ones are words by then.
+    const turn = i === messages.length - 1 ? messages[i]! : { role: messages[i]!.role, text: messages[i]!.text || "(photo)" };
     size += turn.text.length;
     if (size > MAX_HISTORY_CHARS && kept.length > 0) break;
     kept.unshift(turn);
@@ -124,30 +142,68 @@ export async function POST(request: Request) {
     data: context.data,
   });
 
+  // Stopped only when the reader goes away (cancel below). The request's own
+  // signal is not used: on some hosts it fires as soon as the body is read,
+  // which ended every answer before it began.
   const abort = new AbortController();
-  request.signal.addEventListener("abort", () => abort.abort(), { once: true });
   const encoder = new TextEncoder();
-  const events = streamGemini({ apiKey, models: parseModelList(serverEnv.GEMINI_MODELS), system, turns, signal: abort.signal });
+  const began = Date.now();
+  const events = streamGemini({
+    apiKey,
+    models: parseModelList(serverEnv.GEMINI_MODELS),
+    system,
+    turns,
+    signal: abort.signal,
+    tools: AI_TOOLS,
+    runTool: runAiTool,
+  });
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const send = (event: Record<string, unknown>) => controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+      const send = (event: Record<string, unknown>) => {
+        try {
+          controller.enqueue(encoder.encode(`${JSON.stringify(event)}\n`));
+        } catch {
+          // The reader has gone.
+        }
+      };
       send({ t: "start", left });
+      // How it went, without a word of the question or the answer.
+      const outcome = { model: "", chars: 0, tools: 0, end: "none", firstMs: 0 };
       try {
         for await (const event of events) {
-          if (event.type === "text") send({ t: "delta", text: event.text });
-          else if (event.type === "done") send({ t: "done" });
-          else if (event.type === "error") {
+          if (event.type === "model") outcome.model = event.model;
+          else if (event.type === "tool") {
+            outcome.tools += 1;
+            send({ t: "tool" });
+          } else if (event.type === "text") {
+            if (!outcome.firstMs) outcome.firstMs = Date.now() - began;
+            outcome.chars += event.text.length;
+            send({ t: "delta", text: event.text });
+          } else if (event.type === "done") {
+            outcome.end = "done";
+            send({ t: "done" });
+          } else if (event.type === "error") {
+            outcome.end = `error:${event.code}${event.detail ? ` (${event.detail})` : ""}`;
             if (event.code === "config") console.error("[7ai] the Gemini key was refused; check GEMINI_API_KEY");
             send({ t: "error", code: event.code === "config" ? "unavailable" : event.code });
           }
         }
+        if (outcome.end === "none" && !abort.signal.aborted) {
+          outcome.end = "error:empty";
+          send({ t: "error", code: "unavailable" });
+        }
       } catch (error) {
         if (!abort.signal.aborted) {
+          outcome.end = "error:thrown";
           console.error("[7ai] stream failed", { message: error instanceof Error ? error.message : String(error) });
           send({ t: "error", code: "unavailable" });
         }
       } finally {
+        if (abort.signal.aborted && outcome.end === "none") outcome.end = "stopped";
+        const line = { ...outcome, ms: Date.now() - began, images: turns.at(-1)?.images?.length ?? 0 };
+        if (outcome.end.startsWith("error")) console.warn("[7ai] answer", line);
+        else console.info("[7ai] answer", line);
         try {
           controller.close();
         } catch {

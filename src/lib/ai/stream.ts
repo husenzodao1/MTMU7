@@ -69,20 +69,33 @@ function eventData(event: string): string[] {
   return data.length > 0 ? [data.join("\n")] : [];
 }
 
+export interface GeminiCall {
+  name: string;
+  args: Record<string, unknown>;
+}
+
 export interface GeminiChunk {
   text: string;
   /** Why the model stopped, once it has. */
   finish: string | null;
   /** Set when Google refused the question outright. */
   blocked: string | null;
+  /** Tools the model asks to run before it answers. */
+  calls: GeminiCall[];
+  /**
+   * Every part of the model's turn except plain text, as Google sent it
+   * (tool calls with their thought signatures). A turn that called a tool is
+   * sent back with these unchanged, or Gemini 3 refuses the next request.
+   */
+  parts: Record<string, unknown>[];
 }
 
 /** The text in one streamed response, without the model's private reasoning. */
 export function readChunk(payload: unknown): GeminiChunk {
-  const chunk: GeminiChunk = { text: "", finish: null, blocked: null };
+  const chunk: GeminiChunk = { text: "", finish: null, blocked: null, calls: [], parts: [] };
   if (!payload || typeof payload !== "object") return chunk;
   const body = payload as {
-    candidates?: { content?: { parts?: { text?: unknown; thought?: unknown }[] }; finishReason?: unknown }[];
+    candidates?: { content?: { parts?: Record<string, unknown>[] }; finishReason?: unknown }[];
     promptFeedback?: { blockReason?: unknown };
   };
   const reason = body.promptFeedback?.blockReason;
@@ -90,12 +103,38 @@ export function readChunk(payload: unknown): GeminiChunk {
   const candidate = body.candidates?.[0];
   if (candidate) {
     for (const part of candidate.content?.parts ?? []) {
+      if (!part || typeof part !== "object") continue;
+      const call = part.functionCall as { name?: unknown; args?: unknown } | undefined;
+      if (call && typeof call === "object" && typeof call.name === "string") {
+        const args = call.args && typeof call.args === "object" && !Array.isArray(call.args) ? (call.args as Record<string, unknown>) : {};
+        chunk.calls.push({ name: call.name, args });
+        chunk.parts.push(part);
+        continue;
+      }
       if (part.thought === true) continue;
-      if (typeof part.text === "string") chunk.text += part.text;
+      if (typeof part.text === "string") {
+        chunk.text += part.text;
+        // A signature can ride on a text part; it is kept for a turn that calls a tool.
+        if (typeof part.thoughtSignature === "string") chunk.parts.push({ text: "", thoughtSignature: part.thoughtSignature });
+      }
     }
     if (typeof candidate.finishReason === "string") chunk.finish = candidate.finishReason;
   }
   return chunk;
+}
+
+/**
+ * How much the model thinks before it answers. Gemini 3 thinks at "medium"
+ * unless told otherwise, which for a chat means a long silence before the
+ * first word; "low" starts at once. 2.5 Flash takes a budget instead.
+ */
+export function thinkingFor(model: string): Record<string, unknown> | null {
+  const version = /^gemini-(\d+)(?:\.(\d+))?/.exec(model);
+  if (!version) return null;
+  const major = Number(version[1]);
+  if (major >= 3) return { thinkingLevel: "low" };
+  if (major === 2 && Number(version[2] ?? 0) >= 5) return /lite/.test(model) ? null : { thinkingBudget: 512 };
+  return null;
 }
 
 /* --------------------------------------------------------------- follow-ups */
