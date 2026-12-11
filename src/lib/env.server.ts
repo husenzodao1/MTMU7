@@ -55,9 +55,12 @@ const serverSchema = z.object({
 /**
  * The Gemini key out of whatever was pasted: a bare key, one in quotes, or a
  * line like `GEMINI_API_KEY=AIza…` or `key: "AIza…"` copied whole. Google's
- * keys look like `AIza` + 35 characters, or newer ones `AQ.` + more.
+ * keys look like `AIza` + 35 characters, or newer ones `AQ.` + more, and
+ * never contain spaces, so any that crept in are dropped.
  */
-export function readGeminiKey(raw: string): string {
+export function readGeminiKey(input: string): string {
+  // A key never has spaces in it; one that does was split when pasted.
+  const raw = input.replace(/^\s*[A-Z_]*API_KEY\s*[=:]\s*/, "").replace(/\s+/g, "");
   const classic = raw.match(/AIza[0-9A-Za-z_-]{30,}/);
   if (classic) return classic[0];
   const dotted = raw.match(/AQ\.[0-9A-Za-z._-]{20,}/);

@@ -35,6 +35,8 @@ function shape(raw: string | undefined) {
     hasEquals: raw.includes("="),
     hasColon: raw.includes(":"),
     otherChars: /[^A-Za-z0-9._\-\s"'`=:]/.test(raw),
+    segments: raw.trim().split(/\s+/).map((part) => part.length),
+    edgeSpace: raw !== raw.trim(),
     readLength: serverEnv.GEMINI_API_KEY?.length ?? 0,
   };
 }
