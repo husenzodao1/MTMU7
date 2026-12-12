@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { AiChat } from "@/features/ai/chat";
-import { hasRole } from "@/lib/auth/access";
+import { displayName, hasRole } from "@/lib/auth/access";
 import { requireAccess } from "@/lib/auth/guards";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,5 +22,12 @@ export default async function AiPage() {
         : "staff";
   const suggestions = t.raw(`suggestions.${kind}`) as string[];
 
-  return <AiChat userId={access.userId} firstName={access.firstName} suggestions={Array.isArray(suggestions) ? suggestions : []} />;
+  return (
+    <AiChat
+      userId={access.userId}
+      firstName={access.firstName}
+      fullName={displayName(access)}
+      suggestions={Array.isArray(suggestions) ? suggestions : []}
+    />
+  );
 }
