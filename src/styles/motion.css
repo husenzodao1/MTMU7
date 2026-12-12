@@ -1,0 +1,307 @@
+/* ------------------------------------------------------------ the bottom bar */
+
+/*
+ * app-shell.tsx (BottomBar) and bar-icons.tsx. The light under the chosen icon
+ * is placed by --i of --n slots across the bar's own width (a container), so
+ * it glides on the compositor; --move restarts the squash on every choice.
+ */
+/*
+ * A page on its way (app-shell.tsx, instant-nav.ts): a thin brass line under
+ * the header, running most of the way and waiting there; the page in front
+ * stays as it is until the next one is in. Most pages are on the device
+ * already and come before the line is seen at all.
+ */
+.nav-progress {
+  position: fixed;
+  top: calc(3.5rem + var(--strip-h));
+  left: 0;
+  z-index: 40;
+  width: 100%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-solid) 40%, transparent), var(--color-brand-solid));
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  transition: opacity 0.25s ease 0.1s;
+}
+.nav-progress[data-on] {
+  opacity: 1;
+  transition-delay: 0.12s;
+  animation: nav-progress-run 9s cubic-bezier(0.08, 0.7, 0.2, 1) 0.12s forwards;
+}
+@keyframes nav-progress-run {
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
+/*
+ * Pull to refresh (pull-to-refresh.tsx): a small round mark under the
+ * header that follows the finger down, turning as it comes, and spins while
+ * the page is asked for again.
+ */
+.ptr {
+  --pull: 0;
+  position: fixed;
+  top: calc(3.5rem + var(--strip-h));
+  left: 50%;
+  z-index: 35;
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px var(--color-line),
+    0 6px 16px -6px rgb(0 0 0 / 0.35);
+  color: var(--color-brand-text);
+  pointer-events: none;
+  translate: -50% calc(var(--pull) * 1px - 2.6rem);
+  opacity: min(1, calc(var(--pull) / 36));
+  transition:
+    translate 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.2s ease;
+}
+.ptr[data-state="pulling"],
+.ptr[data-state="armed"] {
+  transition: none;
+}
+.ptr svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  rotate: calc(var(--pull) * 4deg);
+}
+.ptr[data-state="armed"] {
+  color: var(--color-brand-solid);
+}
+.ptr[data-state="refreshing"] svg {
+  animation: ptr-spin 0.8s linear infinite;
+}
+@keyframes ptr-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* The browser's own pull-to-reload would come with ours. */
+@media (pointer: coarse) {
+  html {
+    overscroll-behavior-y: none;
+  }
+}
+
+.bar {
+  container-type: inline-size;
+}
+/* Its middle is the chosen icon's middle: the icon's box starts 0.375rem
+   down (the item's padding) and the chosen icon rises a pixel, so the light
+   rises with it. Measured, not guessed: e2e checks the two centres agree. */
+.bar-pill {
+  position: absolute;
+  top: calc(0.375rem - 1px);
+  left: 0;
+  width: 3.75rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-brand-solid) 15%, var(--color-surface));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--color-brand-solid) 20%, transparent),
+    0 4px 14px -6px color-mix(in oklab, var(--color-brand-solid) 55%, transparent);
+  translate: calc(100cqw / var(--n) * var(--i) + (100cqw / var(--n) - 3.75rem) / 2) 0;
+  transition:
+    translate 0.48s cubic-bezier(0.34, 1.32, 0.5, 1),
+    opacity 0.25s ease,
+    scale 0.25s ease;
+}
+.bar-pill[data-hidden] {
+  opacity: 0;
+  scale: 0.6;
+}
+.bar-item {
+  transition: color 0.25s ease;
+}
+
+/* ------------------------------------------------------------- less motion */
+
+/*
+ * For whoever asks for less motion: nothing drifts, sways, flips or flies;
+ * each picture is drawn in its finished state — the photograph still, the wall
+ * still, the bar's light simply in its place, and the welcome already
+ * saying hello over the open book.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .bar * {
+    animation: none !important;
+  }
+  .bar *,
+  .bar-pill {
+    transition-duration: 0s !important;
+  }
+}
+
+/* ---------------------------------------------------------- a slow page */
+
+/*
+ * A page that is only slow to come: a small note at the foot of the screen,
+ * above the phone's bottom bar, with the Wi-Fi sign's waves filling one after
+ * another. Nothing is covered; the page keeps loading under it.
+ */
+.slow-note {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 4.75rem);
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: min(24rem, calc(100vw - 2rem));
+  padding: 0.6rem 0.5rem 0.6rem 0.9rem;
+  border-radius: 1rem;
+  background: rgb(20 26 48 / 0.92);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
+  backdrop-filter: blur(8px);
+  translate: -50% 0;
+  animation: slow-note-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@media (min-width: 1024px) {
+  .slow-note {
+    bottom: 1.5rem;
+  }
+}
+/* No line (offline-cover.tsx): the same note, a still Wi-Fi sign. */
+.net-note {
+  padding-right: 1rem;
+}
+.net-note-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: #ffd25a;
+}
+.net-note[data-mode="back"] .net-note-icon {
+  color: #7dd6a4;
+}
+.net-note-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.slow-note-waves {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: #ffd25a;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.slow-note-waves circle {
+  fill: #ffd25a;
+  stroke: none;
+}
+.slow-note-waves path {
+  animation: slow-note-wave 1.8s ease-in-out infinite;
+}
+.slow-note-waves path:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.slow-note-waves path:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.slow-note-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  color: rgb(255 255 255 / 0.7);
+}
+.slow-note-close:hover {
+  background: rgb(255 255 255 / 0.1);
+  color: #fff;
+}
+.slow-note-close svg {
+  width: 1rem;
+  height: 1rem;
+}
+@keyframes slow-note-in {
+  from {
+    opacity: 0;
+    translate: -50% 12px;
+  }
+}
+@keyframes slow-note-wave {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  40%,
+  60% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slow-note,
+  .slow-note-waves path {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------- searching */
+
+/*
+ * searching.tsx: a small spinner and "Ҷустуҷӯ…" while a search is on its way
+ * (.searching), and a plain "nothing found" (.lens-empty).
+ */
+.searching {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  font-size: 0.875rem;
+  padding: 0.25rem 0 0;
+  color: var(--color-ink-secondary);
+}
+.lens-empty {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  font-size: 0.875rem;
+  color: var(--color-ink-secondary);
+}
+/* A box that holds only "nothing found" (surface.tsx's EmptyState) gives up
+   its border, its ground and its shadow: the line and its glass stand on the
+   page itself. */
+:has(> .empty-nothing) {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+@keyframes searching-in {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
+}
+.filter-bar[data-searching] ~ * {
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
