@@ -830,8 +830,6 @@
       "back": "Back",
       "history": "Chats",
       "historyEmpty": "No chats yet. Ask your first question.",
-      "today": "Today",
-      "earlier": "Earlier",
       "deleteChat": "Delete chat",
       "photoChat": "Photo",
       "attach": "Add a photo",
@@ -841,7 +839,18 @@
       "photo": "Photo",
       "photoFailed": "This photo couldn't be opened. Choose another one.",
       "photoQuestion": "What's in this photo? Explain it.",
-      "close": "Close"
+      "close": "Close",
+      "yesterday": "Yesterday",
+      "months": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+      "search": "Search",
+      "noResults": "No chats found.",
+      "chatMenu": "Chat actions",
+      "delete": "Delete",
+      "rename": "Rename",
+      "pin": "Pin",
+      "unpin": "Unpin",
+      "pinned": "Pinned",
+      "photoLoading": "Preparing the photo…"
     }
   },
   "reportCard": {

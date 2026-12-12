@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, memo, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Check, Code2, Copy, Eye } from "lucide-react";
 import "katex/dist/katex.min.css";
@@ -58,11 +58,26 @@ function MathTex({ tex, display }: { tex: string; display: boolean }) {
   );
 }
 
+/** True while an answer is being written: each new word fades in as it comes. */
+const LiveText = createContext(false);
+
+/** Text cut into words, each in its own span so that a new one can fade in alone. */
+function Words({ text }: { text: string }): ReactNode {
+  return text.split(/(\s+)/).map((part, index) =>
+    part === "" || /^\s+$/.test(part) ? part : (
+      <span key={index} className="ai-w">
+        {part}
+      </span>
+    ),
+  );
+}
+
 function Inline({ nodes }: { nodes: ChatInline[] }): ReactNode {
+  const live = useContext(LiveText);
   return nodes.map((node, index) => {
     switch (node.type) {
       case "text":
-        return node.value;
+        return live ? <Words key={index} text={node.value} /> : node.value;
       case "strong":
         return <strong key={index} className="font-semibold text-ink"><Inline nodes={node.children} /></strong>;
       case "em":
@@ -213,11 +228,13 @@ function Block({ block }: { block: ChatBlock }): ReactNode {
   }
 }
 
-export const MarkdownView = memo(function MarkdownView({ text }: { text: string }) {
+export const MarkdownView = memo(function MarkdownView({ text, live = false }: { text: string; live?: boolean }) {
   const blocks = useMemo(() => parseChatMarkdown(text), [text]);
   return (
-    <div className="ai-md">
-      {blocks.map((block, index) => <Block key={index} block={block} />)}
-    </div>
+    <LiveText.Provider value={live}>
+      <div className="ai-md" data-live={live || undefined}>
+        {blocks.map((block, index) => <Block key={index} block={block} />)}
+      </div>
+    </LiveText.Provider>
   );
 });
